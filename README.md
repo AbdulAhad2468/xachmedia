@@ -5,26 +5,26 @@ This repository contains Xach Media’s main official agency website. Future wor
 ## Brand facts
 
 - Agency: Xach Media
-- Slogan: Turn attention into connection.
+- Slogan: Built for Growth. Structured for Scale.
 - CEO: Abdul Hadi Khan
-- Email: info@xachmedia.com
-- Phone / WhatsApp: +92 345 3186700
-- Services: social media management, reels and content creation, online business presence, and page growth
+- Email: xachmedia@gmail.com
+- Phone / WhatsApp: +92 3453186700
+- Services: business digitalization, seven-day research and content planning, Reel production and editing, SEO, paid ads, and social media management
 - Visual identity: supplied purple metallic logo and black/purple brand artwork
 
 ## Website experience
 
 Responsive Next.js site with a dimensional brand scene, coordinated section transitions, a motion pause control, and reduced-motion support. Decorative animation pauses outside the viewport and when the page is hidden.
 
-On mobile, the site has a stacked concept gallery, compact service choices, accessible animated navigation, and quick contact actions. The menu locks background scrolling while open. The FAQ uses animated, keyboard-accessible disclosures. A rounded purple X favicon is supplied as SVG and PNG, with an Apple touch icon.
+On mobile, the site uses compact service choices, accessible animated navigation, and quick contact actions. The menu locks background scrolling while open. The FAQ uses animated, keyboard-accessible disclosures. A rounded purple X favicon is supplied as SVG and PNG, with an Apple touch icon.
 
-Creative examples are labelled studio concepts and should not be presented as client results. The NŪRA skincare and OFFSCRIPT fashion brands are fictional creative exercises, alongside Xach Media's own motion direction. Each concept includes its rationale and suggested formats. Add real case studies, testimonials, or numerical results only when supplied or verified.
+The services, working process, payment terms, account access policy, cancellation rules, and mutual NDA are explained across the Services, Policies, and FAQ pages. Client examples or numerical results should only be added when supplied or verified.
 
-The concept gallery uses a three-column desktop layout, paired artwork and descriptions on tablets, and stacked cards on phones. Filtering keeps the cards mounted so offscreen animation pausing continues to work; native disclosures expose each creative direction to keyboard and touch users. Reduced-motion and the site-wide pause control apply to the new artwork too. The studio name artwork displays Abdul Hadi Khan in full.
+The home page explains the research and execution cycle and links to detailed service and policy pages. The site keeps its existing dark purple visual identity and supports reduced-motion preferences.
 
 ## Search-engine files
 
-Next.js metadata routes generate `/sitemap.xml` from `app/sitemap.js` and `/robots.txt` from `app/robots.js`. The sitemap includes the canonical homepage plus `/about`, `/services`, `/creative`, `/contact`, and `/faq`. Section anchors are not separate pages. Robots allows public pages and rendering assets, excludes `/api/`, and declares the sitemap. The layout sets the canonical URL and social sharing metadata. Robots directives guide crawlers; they do not restrict API access.
+Next.js metadata routes generate `/sitemap.xml` from `app/sitemap.js` and `/robots.txt` from `app/robots.js`. The public website is a single page with anchored sections for services, the process, policies, the FAQ, about, and contact. Robots allows public pages and rendering assets, excludes `/api/`, and declares the sitemap. The layout sets the canonical URL and social sharing metadata. Robots directives guide crawlers; they do not restrict API access.
 
 ## Run locally
 
@@ -45,15 +45,15 @@ The server route `POST /api/contact` sends project enquiries using the Resend HT
 
 ```dotenv
 RESEND_API_KEY=re_your_actual_resend_key
-RESEND_FROM_EMAIL=info@xachmedia.com
-CONTACT_TO_EMAIL=info@xachmedia.com
+RESEND_FROM_EMAIL=website@xachmedia.com
+CONTACT_TO_EMAIL=xachmedia@gmail.com
 ```
 
 | Variable | What it does |
 | --- | --- |
 | `RESEND_API_KEY` | Secret Resend API key, used only on the server. |
-| `RESEND_FROM_EMAIL` | Bare sender address on the verified Resend domain. The email displays as `Xach Media <info@xachmedia.com>`. |
-| `CONTACT_TO_EMAIL` | Existing inbox that receives enquiries. Set this to `xachmedia@gmail.com` if your custom inbox is not ready. |
+| `RESEND_FROM_EMAIL` | Bare sender address on a verified Resend domain. The email displays as `Xach Media <website@xachmedia.com>`. |
+| `CONTACT_TO_EMAIL` | Inbox that receives enquiries. |
 
 For hosting, add these same three values to the project’s environment settings and redeploy. Locally, restart the Next.js server after changing them. Never prefix the key with `NEXT_PUBLIC_`.
 
@@ -82,4 +82,4 @@ npm start
 
 Stop the dev server before a production build so both commands do not write to the same generated cache. The `.next` directory and local preview screenshots are excluded from Git.
 
-Search Console report regex patterns and setup steps are in `seo/README.md`. The shared FAQ data in `lib/faqs.mjs` powers the homepage FAQ and `/faq`, including Abdul Hadi Khan as CEO.
+Search Console report regex patterns and setup steps are in `seo/README.md`. The shared FAQ data in `lib/faqs.mjs` powers the homepage FAQ, including Abdul Hadi Khan as CEO.

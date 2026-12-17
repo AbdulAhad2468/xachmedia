@@ -5,8 +5,8 @@ import { createContactRateLimiter } from "../lib/contact-rate-limit.mjs";
 
 const env = {
   RESEND_API_KEY: "re_test_key_not_a_real_secret",
-  RESEND_FROM_EMAIL: "info@xachmedia.com",
-  CONTACT_TO_EMAIL: "info@xachmedia.com",
+  RESEND_FROM_EMAIL: "website@xachmedia.com",
+  CONTACT_TO_EMAIL: "xachmedia@gmail.com",
 };
 const payload = {
   name: "Taylor Example", business: "Example Studio", email: "taylor@example.com",
@@ -33,8 +33,8 @@ test("sends the brief to the configured inbox with the visitor as reply-to", asy
   assert.equal(result.status, 200);
   assert.equal((await result.json()).success, true);
   assert.equal(sent.url, "https://api.resend.com/emails");
-  assert.equal(sent.body.from, "Xach Media <info@xachmedia.com>");
-  assert.deepEqual(sent.body.to, ["info@xachmedia.com"]);
+  assert.equal(sent.body.from, "Xach Media <website@xachmedia.com>");
+  assert.deepEqual(sent.body.to, ["xachmedia@gmail.com"]);
   assert.equal(sent.body.reply_to, payload.email);
   assert.equal(sent.options.headers.Authorization, `Bearer ${env.RESEND_API_KEY}`);
   assert.equal(sent.options.headers["Idempotency-Key"], `xach-contact/${payload.submissionId}`);
