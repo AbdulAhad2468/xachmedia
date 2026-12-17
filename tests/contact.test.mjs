@@ -42,6 +42,18 @@ test("sends the brief to the configured inbox with the visitor as reply-to", asy
   assert.equal(result.headers.get("cache-control"), "no-store");
 });
 
+test("uses Resend's testing sender when Gmail is configured as the sender", async () => {
+  let sent;
+  const result = await handleContactRequest(request(), {
+    ...dependencies,
+    env: { ...env, RESEND_FROM_EMAIL: "xachmedia@gmail.com" },
+    fetchImpl: async (_url, options) => { sent = JSON.parse(options.body); return Response.json({ id: "mock-resend-id" }); },
+  });
+  assert.equal(result.status, 200);
+  assert.equal(sent.from, "Xach Media <onboarding@resend.dev>");
+  assert.deepEqual(sent.to, ["xachmedia@gmail.com"]);
+});
+
 test("keeps the same provider payload and idempotency key when a brief is retried", async () => {
   const calls = [];
   const deps = { ...dependencies, fetchImpl: async (_url, options) => { calls.push(options); return Response.json({ id: "same-email" }); } };

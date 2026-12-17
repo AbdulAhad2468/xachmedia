@@ -39,25 +39,26 @@ Open http://localhost:3000. The project form prepares a reviewable brief. Visito
 
 The server route `POST /api/contact` sends project enquiries using the Resend HTTP API. No browser SDK or extra package is needed.
 
-1. Add and verify `xachmedia.com` in [Resend Domains](https://resend.com/domains). Add the DNS records shown by Resend to your domain’s DNS provider and wait for the sending domain to be verified. Use the values supplied for your account; do not replace your existing mailbox’s root MX records just to enable sending.
-2. Create a Resend API key with **Sending access**, restricted to `xachmedia.com` if desired.
-3. Copy `.env.example` to `.env.local`, then add the real API key. Keep `.env.local` out of Git.
+1. For mailbox-free testing, use Resend’s `onboarding@resend.dev` sender. It can only send to the email address on your Resend account, so set `CONTACT_TO_EMAIL` to that same address. No sender mailbox is required.
+2. For sending to other recipients, verify a domain you own in [Resend Domains](https://resend.com/domains), then use a sender address on that domain. The sender address itself does not need an inbox. Do not replace existing root MX records just to enable sending.
+3. Create a Resend API key with **Sending access**. If using the test sender, do not restrict the key to `xachmedia.com`.
+4. Copy `.env.example` to `.env.local`, then add the real API key. Keep `.env.local` out of Git.
 
 ```dotenv
 RESEND_API_KEY=re_your_actual_resend_key
-RESEND_FROM_EMAIL=website@xachmedia.com
+RESEND_FROM_EMAIL=onboarding@resend.dev
 CONTACT_TO_EMAIL=xachmedia@gmail.com
 ```
 
 | Variable | What it does |
 | --- | --- |
 | `RESEND_API_KEY` | Secret Resend API key, used only on the server. |
-| `RESEND_FROM_EMAIL` | Bare sender address on a verified Resend domain. The email displays as `Xach Media <website@xachmedia.com>`. |
+| `RESEND_FROM_EMAIL` | `onboarding@resend.dev` for testing to the Resend account email, or an address on a verified domain for regular sending. Gmail addresses are automatically replaced with the Resend testing sender. |
 | `CONTACT_TO_EMAIL` | Inbox that receives enquiries. |
 
 For hosting, add these same three values to the project’s environment settings and redeploy. Locally, restart the Next.js server after changing them. Never prefix the key with `NEXT_PUBLIC_`.
 
-Verifying a domain for sending does not configure the receiving mailbox for this integration. Make sure the inbox named in `CONTACT_TO_EMAIL` can receive mail through your email provider. Visitor replies use the visitor’s email as `Reply-To`; the visitor’s address is never used as the sender.
+Make sure the inbox named in `CONTACT_TO_EMAIL` can receive mail. When using `onboarding@resend.dev`, that recipient must be the email on the Resend account. Visitor replies use the visitor’s email as `Reply-To`; the visitor’s address is never used as the sender.
 
 The form retains the brief on failures and offers retry, WhatsApp, and email-draft options. Retries of the same prepared brief reuse the Resend idempotency key, and concurrent retries share one provider operation. Successful responses include a Resend email reference for delivery troubleshooting.
 
