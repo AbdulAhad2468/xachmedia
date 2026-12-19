@@ -36,6 +36,7 @@ const brandSchema = {
       "@type": "Organization",
       "@id": "https://www.xachmedia.com/#organization",
       "name": "Xach Media",
+      "alternateName": "XachMedia",
       "url": "https://www.xachmedia.com/",
       "logo": "https://www.xachmedia.com/xach-purple-logo.png",
       "description": "Social media management and digital marketing agency helping businesses in Pakistan and internationally digitalize through research-led planning and structured delivery.",
@@ -57,6 +58,8 @@ const brandSchema = {
       "jobTitle": "Student, Founder and CEO",
       "worksFor": { "@id": "https://www.xachmedia.com/#organization" },
       "url": "https://www.xachmedia.com/about/abdul-hadi-khan",
+      "mainEntityOfPage": "https://www.xachmedia.com/about/abdul-hadi-khan",
+      "knowsAbout": ["Social media management", "Digital marketing", "Business digitalization", "Content research and planning"],
       "sameAs": ["https://www.linkedin.com/in/abdul-hadi-khan-/"]
     },
     {
