@@ -20,11 +20,11 @@ On mobile, the site uses compact service choices, accessible animated navigation
 
 The services, working process, payment terms, account access policy, cancellation rules, and mutual NDA are explained across the Services, Policies, and FAQ pages. Client examples or numerical results should only be added when supplied or verified.
 
-The home page explains the research and execution cycle and links to dedicated pages for each of the six services. The founder page at `/about/abdul-hadi-khan` connects Abdul Hadi Khan’s public profile with Xach Media. Service and founder pages use unique metadata, canonical URLs, internal links, and relevant structured data. The site keeps its existing dark purple visual identity and supports reduced-motion preferences.
+The home page explains the research and execution cycle and links to dedicated pages for each of the six services and an Insights section. Two founder-authored guides address platform selection for Pakistani businesses and the seven-day research process. The founder page at `/about/abdul-hadi-khan` connects Abdul Hadi Khan’s public profile with Xach Media. Service, insight, and founder pages use unique metadata, canonical URLs, internal links, and relevant structured data. The site keeps its existing dark purple visual identity and supports reduced-motion preferences.
 
 ## Search-engine files
 
-Next.js metadata routes generate `/sitemap.xml` from `app/sitemap.js` and `/robots.txt` from `app/robots.js`. The home page has anchored sections for services, the process, policies, the FAQ, about, and contact, supported by crawlable service detail pages and a founder profile page. Robots allows public pages and rendering assets, excludes `/api/`, and declares the sitemap. The layout sets the canonical URL and social sharing metadata. Robots directives guide crawlers; they do not restrict API access.
+Next.js metadata routes generate `/sitemap.xml` from `app/sitemap.js` and `/robots.txt` from `app/robots.js`. The home page has anchored sections for services, the process, insights, policies, the FAQ, about, and contact, supported by crawlable service detail pages, founder profile, and editorial guides. Robots allows public pages and rendering assets, excludes `/api/`, and declares the sitemap. The layout sets the canonical URL and social sharing metadata. Robots directives guide crawlers; they do not restrict API access.
 
 ## Run locally
 

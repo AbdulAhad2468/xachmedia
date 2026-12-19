@@ -4,14 +4,14 @@ const site = 'https://www.xachmedia.com';
 
 export const metadata = {
   title: 'Abdul Hadi Khan | Student & Founder of Xach Media',
-  description: 'Abdul Hadi Khan is a student and Founder & CEO of Xach Media, a social media management and digital marketing agency helping businesses digitalize.',
+  description: 'Abdul Hadi Khan is a student and Founder & CEO of Xach Media, a social media management and digital marketing agency serving businesses in Pakistan and internationally.',
   alternates: { canonical: '/about/abdul-hadi-khan' },
   openGraph: {
     type: 'profile',
     url: '/about/abdul-hadi-khan',
     siteName: 'Xach Media',
     title: 'Abdul Hadi Khan | Student & Founder of Xach Media',
-    description: 'Meet Abdul Hadi Khan, student, founder, and CEO of Xach Media, helping businesses digitalize.',
+    description: 'Meet Abdul Hadi Khan, student, founder, and CEO of Xach Media, helping businesses in Pakistan and internationally digitalize.',
     images: [{ url: '/abdul-hadi-khan-banner.png', width: 1600, height: 900, alt: 'Abdul Hadi Khan, Founder and CEO of Xach Media' }],
   },
 };
@@ -27,7 +27,7 @@ export default function FounderPage() {
       '@type': 'Person',
       '@id': `${site}/#abdul-hadi-khan`,
       name: 'Abdul Hadi Khan',
-      description: 'Student and Founder & CEO of Xach Media, a social media management and digital marketing agency focused on helping businesses digitalize.',
+      description: 'Student and Founder & CEO of Xach Media, a social media management and digital marketing agency serving businesses in Pakistan and internationally to help them digitalize.',
       jobTitle: 'Student, Founder and CEO',
       worksFor: { '@id': `${site}/#organization` },
       url: `${site}/about/abdul-hadi-khan`,
@@ -50,7 +50,7 @@ export default function FounderPage() {
       <section className="editorial-copy">
         <span className="eyebrow">ABOUT</span>
         <h2>Building Xach Media around clear, considered work.</h2>
-        <p>Abdul Hadi Khan is a student and the Founder and CEO of Xach Media (spelled X-A-C-H), a social media management and digital marketing agency. Alongside his studies, he is building the agency around a clear goal: help businesses digitalize and develop an online presence suited to their goals.</p>
+        <p>Abdul Hadi Khan is a student and the Founder and CEO of Xach Media (spelled X-A-C-H), a social media management and digital marketing agency serving businesses in Pakistan and internationally. Alongside his studies, he is building the agency around a clear goal: help businesses digitalize and develop an online presence suited to their goals.</p>
         <p>Before starting Xach Media, Abdul served four clients as a freelancer and says each was satisfied with the work. That early experience encouraged him to bring his services together under one agency, with research, a clear scope, and structured delivery at the center of each project.</p>
         <p>The studio’s process begins with business discovery and research, followed by a documented content direction and structured execution. Service platforms, deliverables, timelines, and investment are agreed with each client before work begins.</p>
         <p>Xach Media’s approach is captured in its guiding principle: <strong>Built for Growth. Structured for Scale.</strong></p>

@@ -6,11 +6,11 @@ Prepared for LinkedIn’s public profile and Company Page fields. Use the same s
 
 ### Headline
 
-Student Founder & CEO, Xach Media | Social Media Management & Digital Marketing | Helping Businesses Digitalize
+Student Founder & CEO, Xach Media | Social Media Management in Pakistan & Internationally | Digital Marketing
 
 ### About
 
-I’m a student, entrepreneur, and the Founder & CEO of Xach Media (spelled X-A-C-H), a social media management and digital marketing agency.
+I’m a student, entrepreneur, and the Founder & CEO of Xach Media (spelled X-A-C-H), a social media management and digital marketing agency for businesses in Pakistan and internationally.
 
 My goal is to help businesses digitalize and build a clearer, more consistent online presence. Before starting Xach Media, I served four clients as a freelancer, and each was satisfied with the work. That experience encouraged me to build a focused agency around research, clear scope, and structured delivery.
 
@@ -30,11 +30,11 @@ Building a social media management and digital marketing agency with the goal of
 
 ### Tagline
 
-Social media management and digital marketing to help businesses digitalize.
+Social media management and digital marketing for businesses in Pakistan and internationally.
 
 ### Overview
 
-Xach Media is a social media management and digital marketing agency founded by student entrepreneur Abdul Hadi Khan. Our goal is to help traditional and growing businesses digitalize and develop an online presence suited to their needs.
+Xach Media is a social media management and digital marketing agency founded by student entrepreneur Abdul Hadi Khan. We work with businesses in Pakistan and internationally, with the goal of helping traditional and growing businesses digitalize and develop an online presence suited to their needs.
 
 We start by learning about the business, its goals, and the people it wants to reach. Depending on the agreed scope, our services include:
 

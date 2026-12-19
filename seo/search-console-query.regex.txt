@@ -1,1 +1,1 @@
-(?i)(xach(?:\s*media)?|abdul\s+hadi(?:\s+khan)?)
+(?i)(xach(?:\s*media)?|zach\s*media|abdul\s+hadi(?:\s+khan)?)

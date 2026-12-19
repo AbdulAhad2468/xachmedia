@@ -39,6 +39,7 @@ export default async function ServicePage({ params }) {
     description: service.description,
     url: `${site}/services/${service.slug}`,
     provider: { '@id': `${site}/#organization` },
+    areaServed: [{ '@type': 'Country', name: 'Pakistan' }, 'International clients'],
   };
 
   return <main className="editorial-page">

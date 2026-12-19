@@ -3,8 +3,8 @@ import './globals.css';
 export const metadata = {
   metadataBase: new URL('https://www.xachmedia.com'),
   applicationName: 'Xach Media',
-  title: 'Xach Media | Social Media Management & Digital Growth',
-  description: 'Xach Media helps businesses build a clearer digital presence through research-led content planning, social media management, video editing, SEO, and tailored platform support.',
+  title: 'Xach Media | Social Media Management & Digital Marketing in Pakistan',
+  description: 'Xach Media helps businesses in Pakistan and internationally digitalize through research-led social media management, content planning, video editing, SEO, and digital marketing.',
   authors: [{ name: 'Abdul Hadi Khan', url: '/about/abdul-hadi-khan' }],
   creator: 'Abdul Hadi Khan',
   publisher: 'Xach Media',
@@ -13,8 +13,8 @@ export const metadata = {
     type: 'website',
     url: '/',
     siteName: 'Xach Media',
-    title: 'Xach Media | Social Media Management & Digital Growth',
-    description: 'Research-led content planning, social media management, video editing, SEO, and tailored platform support for growing businesses.',
+    title: 'Xach Media | Social Media Management & Digital Marketing in Pakistan',
+    description: 'Research-led social media management, content planning, video editing, SEO, and digital marketing for businesses in Pakistan and internationally.',
     images: [{ url: '/xach-purple-services-banner.png', width: 2172, height: 724, alt: 'Xach Media — Built for Growth. Structured for Scale.' }],
   },
   twitter: { card: 'summary_large_image' },
@@ -38,13 +38,14 @@ const brandSchema = {
       "name": "Xach Media",
       "url": "https://www.xachmedia.com/",
       "logo": "https://www.xachmedia.com/xach-purple-logo.png",
+      "description": "Social media management and digital marketing agency helping businesses in Pakistan and internationally digitalize through research-led planning and structured delivery.",
       "slogan": "Built for Growth. Structured for Scale.",
       "email": "xachmedia@gmail.com",
       "telephone": "+923453186700",
       "sameAs": [
-        "https://www.linkedin.com/company/xachmedia",
-        "https://www.linkedin.com/in/abdul-hadi-khan-/"
+        "https://www.linkedin.com/company/xachmedia"
       ],
+      "areaServed": [{ "@type": "Country", "name": "Pakistan" }, "International clients"],
       "founder": { "@id": "https://www.xachmedia.com/#abdul-hadi-khan" },
       "employee": { "@id": "https://www.xachmedia.com/#abdul-hadi-khan" }
     },

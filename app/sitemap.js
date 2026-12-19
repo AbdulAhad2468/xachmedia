@@ -3,6 +3,9 @@ export default function sitemap() {
   const pages = [
     '/',
     '/about/abdul-hadi-khan',
+    '/insights',
+    '/insights/choose-digital-platforms-pakistan-business',
+    '/insights/seven-day-content-research-process',
     '/services/business-digitalization',
     '/services/research-content-planning',
     '/services/reel-production-editing',
