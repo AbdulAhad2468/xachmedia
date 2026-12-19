@@ -1,1 +1,1 @@
-^https://(?:www\.)?xachmedia\.com(?:/(?:about|services|creative|contact|faq))?/?(?:\?.*)?$
+^https://(?:www\.)?xachmedia\.com(?:/(?:about/abdul-hadi-khan|services/[^/?#]+))?/?(?:\?.*)?$

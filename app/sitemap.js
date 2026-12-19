@@ -1,4 +1,14 @@
 /** @returns {import('next').MetadataRoute.Sitemap} */
 export default function sitemap() {
-  return [{ url: 'https://www.xachmedia.com/' }];
+  const pages = [
+    '/',
+    '/about/abdul-hadi-khan',
+    '/services/business-digitalization',
+    '/services/research-content-planning',
+    '/services/reel-production-editing',
+    '/services/seo',
+    '/services/paid-ads',
+    '/services/social-media-management',
+  ];
+  return pages.map((page) => ({ url: `https://www.xachmedia.com${page}` }));
 }

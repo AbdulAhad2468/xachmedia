@@ -6,7 +6,7 @@ This repository contains Xach Media’s main official agency website. Future wor
 
 - Agency: Xach Media
 - Slogan: Built for Growth. Structured for Scale.
-- CEO: Abdul Hadi Khan
+- Founder & CEO: Abdul Hadi Khan (student)
 - Email: xachmedia@gmail.com
 - Phone / WhatsApp: +92 3453186700
 - Services: business digitalization, seven-day research and content planning, Reel production and editing, SEO, paid ads, and social media management
@@ -20,11 +20,11 @@ On mobile, the site uses compact service choices, accessible animated navigation
 
 The services, working process, payment terms, account access policy, cancellation rules, and mutual NDA are explained across the Services, Policies, and FAQ pages. Client examples or numerical results should only be added when supplied or verified.
 
-The home page explains the research and execution cycle and links to detailed service and policy pages. The site keeps its existing dark purple visual identity and supports reduced-motion preferences.
+The home page explains the research and execution cycle and links to dedicated pages for each of the six services. The founder page at `/about/abdul-hadi-khan` connects Abdul Hadi Khan’s public profile with Xach Media. Service and founder pages use unique metadata, canonical URLs, internal links, and relevant structured data. The site keeps its existing dark purple visual identity and supports reduced-motion preferences.
 
 ## Search-engine files
 
-Next.js metadata routes generate `/sitemap.xml` from `app/sitemap.js` and `/robots.txt` from `app/robots.js`. The public website is a single page with anchored sections for services, the process, policies, the FAQ, about, and contact. Robots allows public pages and rendering assets, excludes `/api/`, and declares the sitemap. The layout sets the canonical URL and social sharing metadata. Robots directives guide crawlers; they do not restrict API access.
+Next.js metadata routes generate `/sitemap.xml` from `app/sitemap.js` and `/robots.txt` from `app/robots.js`. The home page has anchored sections for services, the process, policies, the FAQ, about, and contact, supported by crawlable service detail pages and a founder profile page. Robots allows public pages and rendering assets, excludes `/api/`, and declares the sitemap. The layout sets the canonical URL and social sharing metadata. Robots directives guide crawlers; they do not restrict API access.
 
 ## Run locally
 
@@ -83,4 +83,4 @@ npm start
 
 Stop the dev server before a production build so both commands do not write to the same generated cache. The `.next` directory and local preview screenshots are excluded from Git.
 
-Search Console report regex patterns and setup steps are in `seo/README.md`. The shared FAQ data in `lib/faqs.mjs` powers the homepage FAQ, including Abdul Hadi Khan as CEO.
+Search Console report regex patterns and setup steps are in `seo/README.md`. The shared FAQ data in `lib/faqs.mjs` powers the homepage FAQ, including a founder profile for Abdul Hadi Khan.
