@@ -2,15 +2,15 @@ import Link from 'next/link';
 import { insights } from '../../lib/insights.mjs';
 
 export const metadata = {
-  title: 'Digital Marketing Insights for Businesses | Xach Media',
-  description: 'Practical guidance from Xach Media on business digitalization, content research, and social media planning in Pakistan and beyond.',
+  title: 'Digital Marketing Insights for Pakistan | Xach Media',
+  description: 'Practical guidance from Xach Media on choosing a digital marketing agency, business digitalization, content research, and social media planning in Pakistan.',
   alternates: { canonical: '/insights' },
   openGraph: {
     type: 'website',
     url: '/insights',
     siteName: 'Xach Media',
-    title: 'Digital Marketing Insights for Businesses | Xach Media',
-    description: 'Practical guidance on content research, social media planning, and business digitalization.',
+    title: 'Digital Marketing Insights for Pakistan | Xach Media',
+    description: 'Practical guidance on choosing a digital marketing agency, content research, social media planning, and business digitalization in Pakistan.',
     images: [{ url: '/xach-purple-services-banner.png', width: 2172, height: 724, alt: 'Xach Media digital marketing insights' }],
   },
 };
@@ -25,7 +25,7 @@ export default function InsightsPage() {
       <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Insights</span></nav>
       <span className="eyebrow">NOTES FROM XACH MEDIA</span>
       <h1>Practical ideas.<br /><span>Clearer digital work.</span></h1>
-      <p className="editorial-body">Guides from Xach Media on choosing digital platforms, researching content, and building a workable online presence. Written by Abdul Hadi Khan, Founder and CEO.</p>
+      <p className="editorial-body">Guides from Xach Media on choosing a digital marketing agency, selecting digital platforms, researching content, and building a workable online presence in Pakistan. Written by Abdul Hadi Khan, Founder and CEO.</p>
       <div className="insight-cards">{insights.map((article) => <article className="insight-card" key={article.slug}>
         <span className="eyebrow">FIELD NOTE · {new Date(`${article.publishedOn}T12:00:00Z`).toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' })}</span>
         <h2><Link href={`/insights/${article.slug}`}>{article.title}</Link></h2>
