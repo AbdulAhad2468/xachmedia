@@ -10,9 +10,13 @@ const env = {
 };
 const payload = {
   name: "Taylor Example", business: "Example Studio", email: "taylor@example.com",
-  services: ["Reels & content creation"], page: "instagram.com/example", goal: "Create a more consistent social presence.",
+  services: ["Reel Production & Editing"], page: "instagram.com/example", goal: "Create a more consistent social presence.",
   company_url: "", submissionId: "f2f3f979-021e-40aa-8d4b-b432f0159d04",
 };
+const currentServiceNames = [
+  "Business digitalization", "7-Day Research & Content Planning", "Reel Production & Editing",
+  "SEO", "Paid Ads", "Social Media Management",
+];
 const request = (body = payload, headers = {}) => new Request("https://xachmedia.com/api/contact", {
   method: "POST", headers: { "Content-Type": "application/json", Origin: "https://xachmedia.com", ...headers }, body: JSON.stringify(body),
 });
@@ -20,6 +24,18 @@ const dependencies = {
   env, rateLimit: () => true, logger: { error() {} },
   fetchImpl: async () => { throw new Error("A rejected request must not contact Resend"); },
 };
+
+test("accepts every service currently offered in the website brief form", async () => {
+  for (const service of currentServiceNames) {
+    let providerCalls = 0;
+    const result = await handleContactRequest(request({ ...payload, services: [service] }), {
+      ...dependencies,
+      fetchImpl: async () => { providerCalls += 1; return Response.json({ id: "mock-resend-id" }); },
+    });
+    assert.equal(result.status, 200, `${service} should be accepted`);
+    assert.equal(providerCalls, 1, `${service} should reach the email provider`);
+  }
+});
 
 test("sends the brief to the configured inbox with the visitor as reply-to", async () => {
   let sent;
