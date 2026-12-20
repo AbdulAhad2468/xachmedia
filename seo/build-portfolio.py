@@ -136,14 +136,14 @@ c.showPage()
 section(2,"Why Xach Media"); eyebrow("01  /  OUR BUSINESS MODEL")
 y=title("A better brief starts with a better question.",635,26)
 y=para("We don’t price creativity by a preset count of posts. First, we understand the business, audience, market, and what the work should help people do.",M,y-8,W-2*M,"body",14)
-card(M,y,W-2*M,89,fill=ALT); para("“Quality content and quality analysis drive more reach.”",M+20,y-19,W-2*M-40,"quote",0); y-=112
+card(M,y,W-2*M,89,fill=ALT); para("“Your style. Our craft. A brand built around you.”",M+20,y-19,W-2*M-40,"quote",0); y-=112
 gap=14; cw=(W-2*M-gap)/2
 for i,(head,copy) in enumerate([
     ("FAST FOOD & CAFES","Study what is trending in food media, recommend a customer-pulling offer, and build the creative around what could bring buyers through the door."),
     ("HIGH-TRUST BRANDS","For clinics, couture, interiors, specialty coffee, and D2C, develop editorial storytelling and trend-backed hooks that help serious buyers understand the value.")]):
     x=M+i*(cw+gap); card(x,y,cw,163,fill=CARD); c.setFillColor(PURPLE); c.setFont("XMB",7.5); c.drawString(x+16,y-23,head); para(copy,x+16,y-43,cw-32,"small",0)
 y-=190; eyebrow("WORKING WITH YOUR VISION",y=y); y-=15
-para("Already have a Reel idea, a reference, or only a rough goal? We study the hook and trend angle, refine the concept with you, then shape it into clear creative direction. The work follows your business model, size, price point, and market.",M,y,W-2*M,"body",0)
+para("Your business sets the direction. We shape the strategy, identity, and creative around your theme and style, helping you build a recognizable presence in your industry from the ground up. Already have a Reel idea? We sharpen its hook and trend angle, then shape it into clear creative direction.",M,y,W-2*M,"body",0)
 c.showPage()
 
 # 3 / Founder and confidentiality
