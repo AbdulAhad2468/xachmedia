@@ -4,6 +4,7 @@ export default function sitemap() {
     '/',
     '/about/abdul-hadi-khan',
     '/insights',
+    '/insights/social-media-management-pakistan-scope-guide',
     '/insights/choose-digital-platforms-pakistan-business',
     '/insights/choosing-digital-marketing-agency-pakistan',
     '/insights/seven-day-content-research-process',
