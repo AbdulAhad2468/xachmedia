@@ -66,8 +66,8 @@ def title(text, y=622, size=29, width=500):
 def section(page, label):
     c.setFillColor(BG); c.rect(0,0,W,H,fill=1,stroke=0)
     c.saveState()
-    for r,a in [(155,.055),(125,.045),(92,.035)]:
-        c.setFillAlpha(a); c.setFillColor(colors.HexColor("#7D45AC")); c.circle(W+18,H-150,r,fill=1,stroke=0)
+    for r,a in [(120,.028),(92,.022),(66,.018)]:
+        c.setFillAlpha(a); c.setFillColor(colors.HexColor("#9A61C4")); c.circle(W+84,H-126,r,fill=1,stroke=0)
     c.restoreState()
     if page>1:
         c.drawImage(str(LOGO),M,H-63,width=31,height=31,preserveAspectRatio=True,mask="auto",anchor="c")
@@ -78,13 +78,40 @@ def section(page, label):
     c.drawRightString(W-M,29,f"{page:02d}  /  08")
 
 def concept(x, top, width, height, name, category, rows):
-    card(x,top,width,height,fill=ALT); pad=14; y=top-19
-    c.setFillColor(PURPLE); c.setFont("XMB",6.1); c.drawString(x+pad,y,category.upper()); y-=23
-    c.setFillColor(INK); c.setFont("XMB",17); c.drawString(x+pad,y,name); y-=13
+    card(x,top,width,height,fill=ALT); pad=13
+    art_x=x+10; art_top=top-10; art_w=width-20; art_h=137
+    art_y=art_top-art_h
+    fills={"NŪRA":("#EEE6DA","#B77342"),"OFFSCRIPT":("#251B2B","#B89ABF"),"XACH MEDIA":("#180F21","#C49AF3")}
+    art_bg,accent=fills[name]
+    c.setFillColor(colors.HexColor(art_bg)); c.roundRect(art_x,art_y,art_w,art_h,7,fill=1,stroke=0)
+    c.saveState(); c.setFillColor(colors.HexColor(accent))
+    if name=="NŪRA":
+        c.circle(art_x+art_w*.72,art_y+art_h*.62,31,fill=1,stroke=0)
+        c.setFillColor(colors.HexColor("#F7F1E8")); c.roundRect(art_x+art_w*.39,art_y+18,34,76,6,fill=1,stroke=0)
+        c.setFillColor(colors.HexColor("#D7C6AE")); c.rect(art_x+art_w*.39,art_y+87,34,6,fill=1,stroke=0)
+        c.setFillColor(colors.HexColor("#6B574A")); c.setFont("XMB",6.5); c.drawCentredString(art_x+art_w*.39+17,art_y+52,"NŪRA")
+        c.setStrokeColor(colors.HexColor("#B8A693")); c.line(art_x+13,art_y+24,art_x+art_w*.32,art_y+24)
+    elif name=="OFFSCRIPT":
+        c.setStrokeColor(colors.HexColor(accent)); c.setLineWidth(1.2)
+        c.line(art_x+18,art_y+art_h-24,art_x+art_w-18,art_y+24)
+        c.line(art_x+27,art_y+art_h-12,art_x+art_w-27,art_y+12)
+        c.setFillColor(colors.HexColor("#D8C8D7")); c.roundRect(art_x+art_w*.40,art_y+23,art_w*.22,75,9,fill=1,stroke=0)
+        c.setFillColor(colors.HexColor("#876F8D")); c.circle(art_x+art_w*.51,art_y+112,10,fill=1,stroke=0)
+        c.setFillColor(colors.HexColor(accent)); c.rect(art_x+14,art_y+14,art_w-28,2,fill=1,stroke=0)
+    else:
+        c.setStrokeColor(colors.HexColor(accent)); c.setLineWidth(2.4)
+        c.line(art_x+18,art_y+24,art_x+art_w-18,art_y+art_h-24)
+        c.line(art_x+18,art_y+art_h-24,art_x+art_w-18,art_y+24)
+        c.setLineWidth(.7); c.ellipse(art_x+8,art_y+40,art_x+art_w-8,art_y+96,stroke=1,fill=0)
+        c.setFillColor(INK); c.setFont("XMB",7); c.drawString(art_x+12,art_y+12,"BUILT FOR GROWTH")
+    c.restoreState()
+    y=art_y-18
+    c.setFillColor(PURPLE); c.setFont("XMB",5.7); c.drawString(x+pad,y,category.upper()); y-=21
+    c.setFillColor(INK); c.setFont("XMB",16); c.drawString(x+pad,y,name); y-=12
     for label,copy in rows:
-        y-=4; c.setStrokeColor(LINE); c.line(x+pad,y,x+width-pad,y); y-=12
-        c.setFillColor(LAVENDER); c.setFont("XMB",6.8); c.drawString(x+pad,y,label.upper()); y-=5
-        y=para(copy,x+pad,y,width-2*pad,"card",0)-5
+        y-=5; c.setStrokeColor(LINE); c.line(x+pad,y,x+width-pad,y); y-=11
+        c.setFillColor(LAVENDER); c.setFont("XMB",6.2); c.drawString(x+pad,y,label.upper()); y-=5
+        y=para(copy,x+pad,y,width-2*pad,"card",1)-3
 
 OUT.parent.mkdir(parents=True,exist_ok=True)
 c=canvas.Canvas(str(OUT),pagesize=letter,pageCompression=1)
@@ -95,7 +122,7 @@ c.setSubject("Quality-first, trend-led digital growth and creative direction")
 # 1 / Cover
 section(1,"Portfolio & Business Model")
 c.drawImage(str(LOGO),M,520,width=128,height=128,preserveAspectRatio=True,mask="auto",anchor="c")
-c.setFillColor(PURPLE); c.setFont("XMB",8); c.drawRightString(W-M,665,"REMOTE-FIRST STUDIO  |  JANUARY 2027 EDITION")
+c.setFillColor(PURPLE); c.setFont("XMB",8); c.drawRightString(W-M,665,"REMOTE-FIRST DIGITAL GROWTH STUDIO")
 rule(500); eyebrow("PORTFOLIO & BUSINESS MODEL",y=458)
 title("Built for Growth.<br/><font color='#C29BFF'>Structured for Scale.</font>",420,35)
 y=para("Quality Over Quantity. Trend-Driven Strategy &amp; Creative.",M,322,W-2*M,"quote",20)
@@ -124,10 +151,10 @@ section(3,"Founder & Confidentiality"); eyebrow("02  /  THE STUDIO")
 y=title("Personal attention. Professional discretion.",635,27)
 y=para("<b>Abdul Hadi Khan</b><br/><font color='#C29BFF'>Founder &amp; CEO, Xach Media</font>",M,y-9,W-2*M,"body",18)
 y=para("Xach Media is a remote-first studio led by student entrepreneur Abdul Hadi Khan. It brings an attentive, business-first process and creative work shaped around each client’s goals.",M,y,W-2*M,"body",25)
-card(M,y,W-2*M,177,fill=ALT); eyebrow("CONFIDENTIALITY IS PART OF THE WORK",M+20,y-25)
+card(M,y,W-2*M,118,fill=ALT); eyebrow("CONFIDENTIALITY IS PART OF THE WORK",M+20,y-25)
 para("Before founding Xach Media, Abdul served four freelance clients under strict confidentiality agreements. Their names, work, and private information are intentionally not shown here.",M+20,y-49,W-2*M-40,"body",0)
-eyebrow("NO INVENTED PROOF",y=y-214)
-para("This portfolio does not use fabricated testimonials, client names, campaign results, or performance statistics. The next-page concepts are original studio explorations, clearly labeled as such.",M,y-230,W-2*M,"body",0)
+eyebrow("NO INVENTED PROOF",y=y-154)
+para("This portfolio does not use fabricated testimonials, client names, campaign results, or performance statistics. The next-page concepts are original studio explorations, clearly labeled as such.",M,y-170,W-2*M,"body",14)
 card(M,252,W-2*M,84); para("<b>Our standard:</b> protect client information, set a clear scope, and show only work that is ours to share.",M+18,230,W-2*M-36,"small",0)
 c.showPage()
 
@@ -150,7 +177,7 @@ section(5,"Next-Month Growth Plan"); eyebrow("04  /  STANDALONE SERVICE")
 y=title("Next-Month Growth Plan",635,29)
 y=para("A strategy PDF for brands that want thoughtful direction before committing to full execution. Built around your business, audience, current trends, Reel concepts, and customer-focused offers.",M,y-7,W-2*M,"body",22)
 gap=14; cw=(W-2*M-gap)/2
-plans=[("STANDARD DELIVERY","27 days","Deep research and quality analysis for a tailored next-month plan. Best when there is time to understand the business, review the market, and develop clear direction.","STANDARD RATE"),("URGENT / RUSH DELIVERY","3 days","Priority turnaround for brands that need their January 2027 plan quickly. Availability is confirmed before booking; a higher rush fee applies.","HIGHER RUSH FEE")]
+plans=[("STANDARD DELIVERY","27 days","Deep research and quality analysis for a tailored next-month plan. Best when there is time to understand the business, review the market, and develop clear direction.","STANDARD RATE"),("URGENT / RUSH DELIVERY","3 days","Priority turnaround for brands that need a plan sooner. Availability is confirmed before booking; a higher rush fee applies.","HIGHER RUSH FEE")]
 for i,(label,days,copy,fee) in enumerate(plans):
     x=M+i*(cw+gap); card(x,y,cw,249,fill=ALT if i else CARD); c.setFillColor(PURPLE); c.setFont("XMB",7.1); c.drawString(x+18,y-25,label)
     c.setFillColor(INK); c.setFont("XMB",29); c.drawString(x+18,y-66,days); para(copy,x+18,y-91,cw-36,"small",0)
@@ -163,18 +190,18 @@ c.showPage()
 
 # 6 / Process and payment terms
 section(6,"Process & Terms"); eyebrow("05  /  HOW WORKING TOGETHER STARTS")
-y=title("Thoughtful work. Clear steps.",635,29)-18
+y=title("Thoughtful work. Clear steps.",635,29)-16
 steps=[("01","Discovery","We understand your business, current ideas, goals, audience, and intended scope."),("02","Quality analysis & trend research","We study the business and relevant market shifts before deciding what is worth making."),("03","Creative direction & execution","We shape the research into tailored concepts and agreed creative deliverables."),("04","Refinement for stronger reach","We review, refine, and deliver with clear approvals. Specific reach or sales outcomes are not guaranteed.")]
 for n,head,copy in steps:
-    card(M,y,W-2*M,101,fill=CARD); c.setFillColor(PURPLE); c.setFont("XMB",10); c.drawString(M+18,y-25,n)
-    c.setFillColor(INK); c.setFont("XMB",12); c.drawString(M+55,y-25,head); para(copy,M+55,y-39,W-2*M-74,"small",0); y-=116
-card(M,156,W-2*M,74,fill=colors.HexColor("#21172B"),stroke=colors.HexColor("#725394"))
-para("<b>40% advance to reserve your slot and start immediately</b><br/><font color='#BDB2C8'>60% on delivery. Scope, investment, and timeline are confirmed before starting.</font>",M+18,134,W-2*M-36,"small",0)
+    card(M,y,W-2*M,73,fill=CARD); c.setFillColor(PURPLE); c.setFont("XMB",10); c.drawString(M+18,y-23,n)
+    c.setFillColor(INK); c.setFont("XMB",11); c.drawString(M+55,y-23,head); para(copy,M+55,y-37,W-2*M-74,"tiny",0); y-=85
+card(M,y-4,W-2*M,66,fill=colors.HexColor("#21172B"),stroke=colors.HexColor("#725394"))
+para("<b>40% advance before work starts</b><br/><font color='#BDB2C8'>Remaining 60% on delivery, as set out in your signed agreement.</font>",M+18,y-25,W-2*M-36,"small",0)
 c.showPage()
 
 # 7 / Free first step
 section(7,"Three Free Ideas"); eyebrow("06  /  A SIMPLE FIRST STEP")
-y=title("Get 3 Free Trend & Growth Ideas for January 2027",635,27)
+y=title("Get 3 Free Trend & Growth Ideas",635,27)
 y=para("Share your business name, page or website, and the goal you are working toward. Xach Media will share three tailored ideas within 24 hours, with zero obligation to book further work.",M,y-10,W-2*M,"body",24)
 ideas=[("TREND ANGLE","A timely content angle that makes sense for your audience and category."),("OFFER IDEA","A customer-focused promotion or invitation shaped to your business."),("REEL CONCEPT","A short-form video hook and direction to consider before deciding what comes next.")]
 cw=(W-2*M-24)/3
@@ -196,10 +223,10 @@ y=para("Share your business, your goals, and the idea you would like to explore.
 rule(y); y-=28
 contacts=[("WEBSITE","xachmedia.com","https://www.xachmedia.com/"),("LINKEDIN | XACH MEDIA","linkedin.com/company/xachmedia","https://www.linkedin.com/company/xachmedia"),("LINKEDIN | ABDUL HADI KHAN","linkedin.com/in/abdul-hadi-khan-/","https://www.linkedin.com/in/abdul-hadi-khan-/"),("EMAIL","xachmedia@gmail.com","mailto:xachmedia@gmail.com"),("CALL / WHATSAPP","+92 345 3186700","https://wa.me/923453186700")]
 for label,value,url in contacts:
-    c.setFillColor(SOFT); c.setFont("XMB",7.2); c.drawString(M,y,label); c.setFillColor(LAVENDER); c.setFont("XM",11.3); c.drawString(M+164,y-1,value)
-    c.linkURL(url,(M+160,y-7,W-M,y+12),relative=0,thickness=0); y-=34
-card(M,143,W-2*M,67,fill=ALT)
-para("<b>Remote team | Replies within 24 hours.</b><br/><font color='#BDB2C8'>40% advance to reserve your slot and start immediately | 60% on delivery.</font>",M+18,125,W-2*M-36,"small",0)
+    c.setFillColor(SOFT); c.setFont("XMB",7.2); c.drawString(M,y,label); c.setFillColor(LAVENDER); c.setFont("XM",10.7); c.drawString(M+164,y-1,value)
+    c.linkURL(url,(M+160,y-7,W-M,y+12),relative=0,thickness=0); y-=31
+card(M,y-3,W-2*M,64,fill=ALT)
+para("<b>Remote team | Replies within 24 hours.</b><br/><font color='#BDB2C8'>40% advance before work starts | remaining 60% on delivery.</font>",M+18,y-25,W-2*M-36,"small",0)
 c.save(); shutil.copy2(OUT,PUB)
 print(f"Created {OUT}")
 print(f"Hosted copy {PUB}")
