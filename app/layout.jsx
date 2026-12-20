@@ -72,6 +72,10 @@ const brandSchema = {
       "url": "https://www.xachmedia.com/",
       "description": "Official website of Xach Media, a digital marketing agency led by Abdul Hadi Khan.",
       "publisher": { "@id": "https://www.xachmedia.com/#organization" },
+      "mentions": [
+        { "@type": "Organization", "name": "Clean Wheels PK", "sameAs": "https://www.instagram.com/clean_wheels.pk/" },
+        { "@type": "Organization", "name": "Grid & Logic", "sameAs": "https://www.instagram.com/gridandlogic/" }
+      ],
       "inLanguage": "en"
     }
   ]
