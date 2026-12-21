@@ -31,7 +31,6 @@ export default function FounderPage() {
       jobTitle: 'Student, Founder and CEO',
       worksFor: { '@id': `${site}/#organization` },
       url: `${site}/about/abdul-hadi-khan`,
-      sameAs: ['https://www.linkedin.com/in/abdul-hadi-khan-/'],
     },
   };
 
@@ -57,7 +56,7 @@ export default function FounderPage() {
       </section>
       <section className="editorial-panel" aria-labelledby="studio-ambition"><span className="eyebrow">THE LONG-TERM AMBITION</span><h2 id="studio-ambition">Build a trusted Pakistani studio for ambitious businesses everywhere.</h2><p>Xach Media aims to become one of Pakistan’s leading digital growth agencies and earn a strong reputation with international clients through thoughtful research, dependable delivery, and work clients are comfortable recommending.</p></section>
       <section className="editorial-panel" aria-labelledby="founder-focus"><span className="eyebrow">THE STUDIO’S FOCUS</span><h2 id="founder-focus">Work that starts with understanding.</h2><ul><li>Help businesses develop a useful digital presence</li><li>Research the business, niche, and goals before content production</li><li>Choose digital platforms based on the business, not a fixed package</li><li>Set clear scope, delivery expectations, and payment terms in writing</li><li>Keep client information and work private under a mutual NDA</li></ul></section>
-      <section className="editorial-cta"><span className="eyebrow">CONNECT</span><h2>Learn more about Xach Media.</h2><p>Explore the studio’s services or reach out to discuss a project.</p><div className="founder-actions"><Link className="button" href="/#contact">Discuss a project</Link><a className="button button-outline" href="https://www.linkedin.com/in/abdul-hadi-khan-/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div></section>
+      <section className="editorial-cta"><span className="eyebrow">CONNECT</span><h2>Learn more about Xach Media.</h2><p>Explore the studio’s services or reach out to discuss a project.</p><div className="founder-actions"><Link className="button" href="/#contact">Discuss a project</Link></div></section>
       <footer className="editorial-footer"><span>© {new Date().getFullYear()} Xach Media · Led by Abdul Hadi Khan</span><Link href="/">Built for Growth. Structured for Scale.</Link></footer>
     </article>
   </main>;

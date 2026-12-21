@@ -43,10 +43,7 @@ const brandSchema = {
       "description": "Xach Media is a remote-first digital marketing and social media management agency led by Abdul Hadi Khan, serving businesses in Pakistan and internationally.",
       "slogan": "Built for Growth. Structured for Scale.",
       "email": "xachmedia@gmail.com",
-      "telephone": "+923453186700",
-      "sameAs": [
-        "https://www.linkedin.com/company/xachmedia"
-      ],
+      "telephone": "+92 3453186700",
       "areaServed": [{ "@type": "Country", "name": "Pakistan" }, "International clients"],
       "founder": { "@id": "https://www.xachmedia.com/#abdul-hadi-khan" },
       "employee": { "@id": "https://www.xachmedia.com/#abdul-hadi-khan" }
@@ -61,7 +58,6 @@ const brandSchema = {
       "url": "https://www.xachmedia.com/about/abdul-hadi-khan",
       "mainEntityOfPage": "https://www.xachmedia.com/about/abdul-hadi-khan",
       "knowsAbout": ["Social media management", "Digital marketing", "Business digitalization", "Content research and planning"],
-      "sameAs": ["https://www.linkedin.com/in/abdul-hadi-khan-/"]
     },
     {
       "@type": "WebSite",

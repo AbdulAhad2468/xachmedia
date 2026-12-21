@@ -32,7 +32,7 @@ export default function InsightsPage() {
         <p>{article.excerpt}</p>
         <Link className="text-link" href={`/insights/${article.slug}`}>Read the guide</Link>
       </article>)}</div>
-      <div className="insights-founder"><span className="eyebrow">ABOUT THE AUTHOR</span><p><Link href="/about/abdul-hadi-khan">Abdul Hadi Khan</Link> is a student and the Founder &amp; CEO of Xach Media. <Link href="https://www.linkedin.com/in/abdul-hadi-khan-/" target="_blank" rel="noopener noreferrer">Connect with him on LinkedIn</Link>.</p></div>
+      <div className="insights-founder"><span className="eyebrow">ABOUT THE AUTHOR</span><p><Link href="/about/abdul-hadi-khan">Abdul Hadi Khan</Link> is a student and the Founder &amp; CEO of Xach Media.</p></div>
       <footer className="editorial-footer"><span>© {new Date().getFullYear()} Xach Media · Led by Abdul Hadi Khan</span><Link href="/">Built for Growth. Structured for Scale.</Link></footer>
     </section>
   </main>;
