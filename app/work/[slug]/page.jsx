@@ -71,6 +71,7 @@ export default async function ClientProjectPage({ params }) {
         <p>{project.boundary}</p>
       </section>
       <section className="editorial-panel"><span className="eyebrow">CLIENT PROFILE</span><h2>{project.client}</h2><p>View the client’s public profile for its current work and content.</p><a className="button button-outline" href={project.clientUrl} target="_blank" rel="noopener noreferrer">Visit {project.client} <span aria-hidden="true">↗</span></a></section>
+      <nav className="related-services" aria-label="Related Xach Media services"><span className="eyebrow">RELATED SERVICES</span><div>{project.relatedServices.map((service) => <Link href={service.href} key={service.href}>{service.title}<span aria-hidden="true">↗</span></Link>)}</div></nav>
       <section className="editorial-cta"><span className="eyebrow">YOUR PROJECT</span><h2>Need a scope shaped around your team?</h2><p>Xach Media will agree the responsibilities, deliverables, duration, and investment before work begins.</p><div className="founder-actions"><Link className="button" href="/#contact">Discuss a project</Link><Link className="button button-outline" href="/work">View other client work</Link></div></section>
       <footer className="editorial-footer"><span>© {new Date().getFullYear()} Xach Media · Led by Abdul Hadi Khan</span><Link href="/">Built for Growth. Structured for Scale.</Link></footer>
     </article>

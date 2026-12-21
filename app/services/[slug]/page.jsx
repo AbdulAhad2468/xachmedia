@@ -39,7 +39,7 @@ export default async function ServicePage({ params }) {
     description: service.description,
     url: `${site}/services/${service.slug}`,
     provider: { '@id': `${site}/#organization` },
-    areaServed: [{ '@type': 'Country', name: 'Pakistan' }, 'International clients'],
+    areaServed: service.areaServed || [{ '@type': 'Country', name: 'Pakistan' }, 'Remote clients'],
   };
 
   return <main className="editorial-page">
@@ -73,6 +73,7 @@ export default async function ServicePage({ params }) {
         })}
       </section>
       <section className="editorial-cta"><span className="eyebrow">A GOOD PLACE TO START</span><h2>Let’s scope the right next step.</h2><p>Share your goals and we’ll discuss the work, timeline, and investment that fit.</p><Link className="button" href="/#contact">Discuss {service.nav.toLowerCase()}</Link></section>
+      {service.relatedProjects?.length > 0 && <nav className="related-services" aria-label="Related client project notes"><span className="eyebrow">SEE HOW THIS WORK IS SCOPED</span><div>{service.relatedProjects.map((project) => <Link href={project.href} key={project.href}>{project.title}<span aria-hidden="true">↗</span></Link>)}</div></nav>}
       <nav className="related-services" aria-label="Other services"><span className="eyebrow">EXPLORE MORE</span><div>{servicePages.filter((item) => item.slug !== service.slug).map((item) => <Link href={`/services/${item.slug}`} key={item.slug}>{item.title}<span aria-hidden="true">↗</span></Link>)}</div></nav>
       <footer className="editorial-footer"><span>© {new Date().getFullYear()} Xach Media · Led by Abdul Hadi Khan</span><Link href="/">Built for Growth. Structured for Scale.</Link></footer>
     </article>
