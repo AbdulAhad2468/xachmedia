@@ -49,7 +49,7 @@ export default function FounderPage() {
       <section className="editorial-copy">
         <span className="eyebrow">ABOUT</span>
         <h2>Building Xach Media around clear, considered work.</h2>
-        <p>Abdul Hadi Khan is a student and the Founder and CEO of Xach Media (spelled X-A-C-H), a social media management and digital marketing agency serving businesses in Pakistan and internationally. Alongside his studies, he is building the agency around a clear goal: help businesses digitalize and develop an online presence suited to their goals.</p>
+        <p>Xach Media, led by CEO Abdul Hadi Khan, is a social media management and digital marketing agency serving businesses in Pakistan and remotely. Abdul is a student building the agency around a clear goal: help businesses digitalize and develop an online presence suited to their goals.</p>
         <p>Before starting Xach Media, Abdul served four freelance clients under strict confidentiality agreements and says each was satisfied with the work. Their names and private project details remain confidential. This earlier experience encouraged him to build an agency around professional communication, research, a clear scope, and structured delivery.</p>
         <p>The studio’s process begins with business discovery and research, followed by a documented content direction and structured execution. Service platforms, deliverables, timelines, and investment are agreed with each client before work begins.</p>
         <p>Xach Media’s approach is captured in its guiding principle: <strong>Built for Growth. Structured for Scale.</strong></p>

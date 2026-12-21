@@ -16,5 +16,8 @@ export default function sitemap() {
     '/services/paid-ads',
     '/services/social-media-management',
   ];
-  return pages.map((page) => ({ url: `https://www.xachmedia.com${page}` }));
+  return pages.map((page) => ({
+    url: `https://www.xachmedia.com${page}`,
+    ...(page === '/' ? { lastModified: new Date() } : {}),
+  }));
 }
