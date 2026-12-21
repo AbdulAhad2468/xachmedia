@@ -1,5 +1,4 @@
 import './globals.css';
-import { faqs } from '../lib/faqs.mjs';
 
 const title = 'Xach Media | Built for Growth. Structured for Scale.';
 const description = 'Xach Media is a Pakistan-based social media, business digitalization, SEO, paid ads, and Reel production agency led by CEO Abdul Hadi Khan. Built for Growth. Structured for Scale.';
@@ -57,7 +56,7 @@ const brandSchema = {
       "@id": "https://www.xachmedia.com/#abdul-hadi-khan",
       "name": "Abdul Hadi Khan",
       "description": "Student and Founder & CEO of Xach Media, a social media management and digital marketing agency focused on helping businesses digitalize.",
-      "jobTitle": "CEO",
+      "jobTitle": "Founder and CEO",
       "worksFor": { "@id": "https://www.xachmedia.com/#organization" },
       "url": "https://www.xachmedia.com/about/abdul-hadi-khan",
       "mainEntityOfPage": "https://www.xachmedia.com/about/abdul-hadi-khan",
@@ -77,15 +76,6 @@ const brandSchema = {
         { "@type": "Organization", "name": "Grid & Logic", "sameAs": "https://www.instagram.com/gridandlogic/" }
       ],
       "inLanguage": "en"
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.xachmedia.com/#faq",
-      "mainEntity": faqs.map(([question, answer]) => ({
-        "@type": "Question",
-        "name": question,
-        "acceptedAnswer": { "@type": "Answer", "text": answer }
-      }))
     }
   ]
 };

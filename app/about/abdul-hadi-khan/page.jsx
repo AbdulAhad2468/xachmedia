@@ -28,7 +28,7 @@ export default function FounderPage() {
       '@id': `${site}/#abdul-hadi-khan`,
       name: 'Abdul Hadi Khan',
       description: 'Student entrepreneur and Founder & CEO of Xach Media. Abdul Hadi Khan previously served four freelance clients under confidentiality agreements.',
-      jobTitle: 'Student, Founder and CEO',
+      jobTitle: 'Founder and CEO',
       worksFor: { '@id': `${site}/#organization` },
       url: `${site}/about/abdul-hadi-khan`,
     },

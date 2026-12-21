@@ -48,6 +48,17 @@ function FaqItem({ question, answer }) {
   </article>;
 }
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.xachmedia.com/#faq",
+  "mainEntity": faqs.map(([question, answer]) => ({
+    "@type": "Question",
+    "name": question,
+    "acceptedAnswer": { "@type": "Answer", "text": answer },
+  })),
+};
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -244,6 +255,7 @@ export default function Home() {
     <div className={`navigation-shade${menuOpen ? " is-open" : ""}`} aria-hidden="true" onClick={() => setMenuOpen(false)} />
 
     <main id="main">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
       <section className="hero" id="home" data-motion-region><div className="container">
         <div className="hero-topline"><span className="eyebrow">XACH MEDIA · DIGITAL MARKETING STUDIO</span><span className="hero-top-note">Research first. Clear scope. Structured delivery.</span></div>
         <div className="hero-grid">
