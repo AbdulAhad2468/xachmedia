@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { clientProjects } from '../../lib/client-projects.mjs';
+import ProjectScope from "../ProjectScope";
 
 const site = 'https://www.xachmedia.com';
 
@@ -50,8 +51,8 @@ export default function WorkPage() {
         <span className="eyebrow">PROJECT NOTE · {String(index + 1).padStart(2, '0')} · {project.category.toUpperCase()}</span>
         {project.logo && <img className="project-logo" src={project.logo}  alt={project.client + " logo"} />}
         <h2><Link href={`/work/${project.slug}`}>{project.client}</Link></h2>
-        <p>{project.summary}</p>
-        <Link className="text-link" href={`/work/${project.slug}`}>See what we do</Link>
+        <ProjectScope project={project} />
+        <Link className="text-link" href={`/work/${project.slug}`}>View project page ↗</Link>
       </article>)}</div>
       <footer className="editorial-footer"><span>© {new Date().getFullYear()} Xach Media · Led by Abdul Hadi Khan</span><Link href="/">Built for Growth. Structured for Scale.</Link></footer>
     </section>

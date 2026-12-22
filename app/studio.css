@@ -37,3 +37,20 @@
 @media(min-width:901px) and (max-width:1130px){.site-header .main-nav{gap:13px;font-size:.8rem}.site-header .header-inner{gap:12px}.main-nav>a[href="#contact"]:not(.button){display:none}}
 @media(max-width:900px){.light-orbit{width:116%}.agency-site .hero h1.brand-slogan{font-size:clamp(3rem,11vw,5.6rem)}.hero-scene .scene-object{max-width:285px}.section-heading>a{margin-top:16px}}
 @media(max-width:650px){.hero-scene .scene-object{max-width:225px}.hero .hero-actions{gap:10px}.hero .hero-actions .button{flex:1 1 130px;padding:12px 8px}.project-stage{min-height:180px}.client-work-card .client-deliverable{display:grid}.agency-site .hero-topline{padding-top:26px}.footer-bottom{gap:15px}}
+
+.project-scope dl {
+  margin: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+.project-scope dt {
+  margin: 1rem 0 .35rem;
+  color: #d8b8ff;
+  font-weight: 650;
+  font-size: .95rem;
+}
+.project-scope dd {
+  margin: 0;
+  color: #d2c8dc;
+  font-size: 1rem;
+  line-height: 1.65;
+}
