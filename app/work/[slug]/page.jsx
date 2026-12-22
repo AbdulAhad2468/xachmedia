@@ -24,6 +24,7 @@ export async function generateMetadata({ params }) {
       type: 'article',
       url: `/work/${project.slug}`,
       siteName: 'Xach Media',
+      images: ['/xach-purple-services-banner.png'],
       title: `${project.client} Project Scope | Xach Media`,
       description: project.description,
     },
@@ -57,7 +58,8 @@ export default async function ClientProjectPage({ params }) {
     <article className="editorial-content founder-editorial">
       <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/work">Client work</Link><span>/</span><span aria-current="page">{project.client}</span></nav>
       <span className="eyebrow">{project.category.toUpperCase()} · XACH MEDIA</span>
-      <h1>{project.title}</h1>
+      {project.logo && <img className="project-logo" src={project.logo} width="144" height="41" alt={project.client + " logo"} />}
+        <h1>{project.title}</h1>
       <p className="editorial-deck">{project.summary}</p>
       <section className="editorial-copy">
         <span className="eyebrow">PROJECT CONTEXT</span>

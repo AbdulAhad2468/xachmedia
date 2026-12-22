@@ -1,7 +1,7 @@
 import './globals.css';
 
-const title = 'Xach Media | Built for Growth. Structured for Scale.';
-const description = 'Xach Media is a Pakistan-based social media, business digitalization, SEO, paid ads, and Reel production agency led by CEO Abdul Hadi Khan. Built for Growth. Structured for Scale.';
+const title = 'Xach Media | Social Media & Digital Marketing Agency in Pakistan';
+const description = 'Explore Xach Media’s work for Clean Wheels PK and Grid & Logic. We plan content, create Reels and manage social media for businesses across Pakistan.';
 
 export const metadata = {
   metadataBase: new URL('https://www.xachmedia.com'),
@@ -20,7 +20,7 @@ export const metadata = {
     description,
     images: [{ url: '/xach-purple-services-banner.png', width: 2172, height: 724, alt: 'Xach Media — Built for Growth. Structured for Scale.' }],
   },
-  twitter: { card: 'summary_large_image', title, description },
+  twitter: { card: 'summary_large_image' },
   icons: {
     icon: [
       { url: '/favicon-96.png', type: 'image/png', sizes: '96x96' },

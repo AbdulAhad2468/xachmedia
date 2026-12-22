@@ -11,6 +11,7 @@ export const metadata = {
     type: 'website',
     url: '/work',
     siteName: 'Xach Media',
+      images: ['/xach-purple-services-banner.png'],
     title: 'Client Work & Project Scopes | Xach Media',
     description: 'Current Xach Media client collaborations, described with clear project scopes and responsibilities.',
   },
@@ -44,9 +45,10 @@ export default function WorkPage() {
       <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Client work</span></nav>
       <span className="eyebrow">REAL COLLABORATIONS · CLEAR ROLES</span>
       <h1>Client work, with the scope made clear.</h1>
-      <p className="editorial-body">These project notes explain what each client handles and what Xach Media contributes. They describe the work scope only; no performance figures or outcomes are implied.</p>
+      <p className="editorial-body">Clean Wheels PK films and edits its own videos. Grid &amp; Logic brings its own ideas. See how we work with each team, from a planning PDF to finished posts and Reels.</p>
       <div className="insight-cards">{clientProjects.map((project, index) => <article className="insight-card" key={project.slug}>
         <span className="eyebrow">PROJECT NOTE · {String(index + 1).padStart(2, '0')} · {project.category.toUpperCase()}</span>
+        {project.logo && <img className="project-logo" src={project.logo} width="144" height="41" alt={project.client + " logo"} />}
         <h2><Link href={`/work/${project.slug}`}>{project.client}</Link></h2>
         <p>{project.summary}</p>
         <Link className="text-link" href={`/work/${project.slug}`}>Read the project scope</Link>

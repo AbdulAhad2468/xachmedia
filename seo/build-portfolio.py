@@ -88,6 +88,7 @@ def info_card(x, top, width, height, label, title, copy, fill=CARD):
     paragraph(copy, x + 15, yy, width - 30, SMALL, 0)
 
 
+OUT.parent.mkdir(parents=True, exist_ok=True)
 c = canvas.Canvas(str(OUT), pagesize=letter, pageCompression=1)
 c.setTitle("Xach Media | Agency Portfolio")
 c.setAuthor("Abdul Hadi Khan, Xach Media")
@@ -126,11 +127,35 @@ c.showPage()
 
 # 3 — Client collaborations
 page(3, "Client Collaborations")
-y = heading("Two collaborations.<br/><font color='#C29BFF'>Two different ways of working.</font>", "Current Client Work")
-y = paragraph("Xach Media’s role fits each client’s planning and production workflow.", M, y - 8, W - 2 * M, BODY, 22)
-card_height = 205
-info_card(M, y, W - 2 * M, card_height, "01 / PLANNING", "Clean Wheels PK", "For each new car project, Clean Wheels PK contacts Xach Media for content ideas and a research-led plan delivered as a PDF. The client team records and edits the content.", ALT)
-info_card(M, y - card_height - 14, W - 2 * M, card_height, "02 / CREATIVE PRODUCTION", "Grid &amp; Logic", "Grid &amp; Logic plans its content in-house. Xach Media creates the agreed social posts and Reels for the brand.", CARD)
+y = heading("Our current clients", "Social media planning and production", 670)
+def project(top, name, category, description, slug, logo=None):
+    c.setFillColor(CARD)
+    c.setStrokeColor(LINE)
+    c.roundRect(M, top - 220, W - 2*M, 220, 10, fill=1, stroke=1)
+    x = M + 24
+    c.setFillColor(PURPLE)
+    c.setFont("XMB", 9)
+    c.drawString(x, top - 35, category)
+    if logo:
+        c.drawImage(str(ROOT / "public" / logo), W-M-168, top-55, 144, 41, mask="auto")
+    else:
+        c.setFont("XMB", 19)
+        c.drawRightString(W-M-28, top-42, "CW")
+    c.setFillColor(INK)
+    c.setFont("XMB", 20)
+    c.drawString(x, top - 80, name)
+    paragraph(description, x, top-99, W-2*M-48, ParagraphStyle("project", parent=BODY, fontSize=12, leading=18))
+    c.setFont("XMB", 10)
+    c.setFillColor(PURPLE)
+    c.drawString(x, top-193, "View project on xachmedia.com  >")
+    c.linkURL("https://www.xachmedia.com/work/" + slug, (x,top-204,x+185,top-178), relative=0)
+
+project(y-12, "Clean Wheels PK", "01   /   AUTOMOTIVE CONTENT PLANNING",
+        "Each new car starts with a fresh brief. We put together a PDF of content ideas for that vehicle. Clean Wheels PK uses the plan to film and edit the videos in-house.",
+        "clean-wheels-pk-content-planning")
+project(y-250, "Grid & Logic", "02   /   POSTS AND REELS",
+        "Grid &amp; Logic plans its own content. We turn the team’s ideas into finished social posts and Reels, so the client keeps creative direction in-house and hands production to us.",
+        "grid-and-logic-social-content", "grid-and-logic.png")
 c.showPage()
 
 # 4 — Process and team

@@ -38,10 +38,10 @@ export default function FounderPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     <header className="editorial-header">
       <Link className="wordmark" href="/" aria-label="Xach Media home"><span className="logo-crop"><img src="/xach-purple-logo.png" alt="" width="52" height="52" /></span><span>Xach<span className="wordmark-media">media</span></span></Link>
-      <nav aria-label="Page navigation"><Link href="/#services">Services</Link><Link href="/#studio">Studio</Link><Link className="button button-small" href="/#contact">Start a project</Link></nav>
+      <nav aria-label="Page navigation"><Link href="/#services">Services</Link><Link href="/work">Client work</Link><Link className="button button-small" href="/#contact">Start a project</Link></nav>
     </header>
     <article className="editorial-content founder-editorial">
-      <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#studio">About</Link><span>/</span><span aria-current="page">Abdul Hadi Khan</span></nav>
+      <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Abdul Hadi Khan</span></nav>
       <span className="eyebrow">THE PERSON BEHIND XACH MEDIA</span>
       <h1>Abdul Hadi Khan</h1>
       <p className="editorial-deck">Student · Founder &amp; CEO, Xach Media · Four previous freelance clients served under NDA</p>
