@@ -1,4 +1,5 @@
 import './globals.css';
+import './studio.css';
 
 const title = 'Xach Media | Social Media & Digital Marketing Agency in Pakistan';
 const description = 'Explore Xach Media’s work for Clean Wheels PK and Grid & Logic. We plan content, create Reels and manage social media for businesses across Pakistan.';
@@ -72,8 +73,8 @@ const brandSchema = {
       "description": "Official website of Xach Media, a social media and digital marketing agency led by CEO Abdul Hadi Khan.",
       "publisher": { "@id": "https://www.xachmedia.com/#organization" },
       "mentions": [
-        { "@type": "Organization", "name": "Clean Wheels PK", "sameAs": "https://www.instagram.com/clean_wheels.pk/" },
-        { "@type": "Organization", "name": "Grid & Logic", "sameAs": "https://www.instagram.com/gridandlogic/" }
+        { "@type": "Organization", "name": "Clean Wheels PK", "logo": "https://www.xachmedia.com/clean-wheels-pk.png", "sameAs": "https://www.instagram.com/clean_wheels.pk/" },
+        { "@type": "Organization", "name": "Grid & Logic", "logo": "https://www.xachmedia.com/grid-and-logic.png", "sameAs": "https://www.instagram.com/gridandlogic/" }
       ],
       "inLanguage": "en"
     }

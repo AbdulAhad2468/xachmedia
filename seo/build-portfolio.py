@@ -1,5 +1,4 @@
 from pathlib import Path
-import shutil
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
@@ -12,7 +11,6 @@ from reportlab.platypus import Paragraph
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output" / "pdf" / "Xach-Media-Portfolio.pdf"
-PUB = ROOT / "public" / "Xach-Media-Portfolio.pdf"
 LOGO = ROOT / "public" / "xach-purple-logo.png"
 FONT_PAIRS = [
     (Path(r"C:\Windows\Fonts\arial.ttf"), Path(r"C:\Windows\Fonts\arialbd.ttf")),
@@ -40,7 +38,7 @@ BODY = ParagraphStyle("body", fontName="XM", fontSize=9.6, leading=14.5, textCol
 SMALL = ParagraphStyle("small", fontName="XM", fontSize=8.1, leading=11.4, textColor=MUTED, alignment=TA_LEFT)
 TITLE = ParagraphStyle("title", fontName="XMB", fontSize=28, leading=32, textColor=INK, alignment=TA_LEFT)
 c = None
-PAGE_COUNT = 7
+PAGE_COUNT = 8
 
 
 def paragraph(text, x, top, width, style=BODY, gap=8):
@@ -55,8 +53,8 @@ def page(number, label):
     c.rect(0, 0, W, H, fill=1, stroke=0)
     c.saveState()
     for radius, alpha in [(120, .028), (92, .022), (66, .018)]:
-        c.setFillAlpha(alpha)
         c.setFillColor(colors.HexColor("#9A61C4"))
+        c.setFillAlpha(alpha)
         c.circle(W + 84, H - 126, radius, fill=1, stroke=0)
     c.restoreState()
     if number > 1:
@@ -84,7 +82,7 @@ def info_card(x, top, width, height, label, title, copy, fill=CARD):
     c.setFillColor(fill); c.setStrokeColor(LINE); c.setLineWidth(.8)
     c.roundRect(x, top - height, width, height, 9, fill=1, stroke=1)
     c.setFillColor(PURPLE); c.setFont("XMB", 6.8); c.drawString(x + 15, top - 23, label.upper())
-    yy = paragraph(f"<b>{title}</b>", x + 15, top - 38, width - 30, SMALL, 7)
+    yy = paragraph(title, x + 15, top - 34, width - 30, ParagraphStyle("label",parent=SMALL,fontName="XMB",textColor=INK,fontSize=10,leading=12), 6) if title else top - 32
     paragraph(copy, x + 15, yy, width - 30, SMALL, 0)
 
 
@@ -95,18 +93,28 @@ c.setAuthor("Abdul Hadi Khan, Xach Media")
 c.setSubject("Services, client collaborations, and working process")
 
 # 1 — Cover
-page(1, "Agency Portfolio")
-c.drawImage(str(LOGO), M, 506, width=132, height=132, preserveAspectRatio=True, mask="auto", anchor="c")
-c.setFillColor(PURPLE); c.setFont("XMB", 8); c.drawRightString(W - M, 665, "REMOTE-FIRST DIGITAL GROWTH STUDIO")
-line(485)
-c.setFillColor(PURPLE); c.setFont("XMB", 8); c.drawString(M, 451, "AGENCY PORTFOLIO")
-y = paragraph("Built for Growth.<br/><font color='#C29BFF'>Structured for Scale.</font>", M, 420, W - 2 * M, TITLE, 20)
-y = paragraph("Research-led social media planning and creative execution shaped around each business.", M, y, 480, BODY, 18)
-info_card(M, y, (W - 2 * M - 14) / 2, 83, "Based in", "Pakistan", "Working remotely with businesses in Pakistan and internationally.")
-info_card(M + (W - 2 * M - 14) / 2 + 14, y, (W - 2 * M - 14) / 2, 83, "Led by", "Abdul Hadi Khan", "Student · Founder &amp; CEO")
+page(1, "Portfolio")
+c.setStrokeColor(colors.HexColor("#533677"))
+for i in range(14):
+    c.saveState()
+    c.translate(423,548)
+    c.rotate(i*5-32)
+    c.ellipse(-240,-64,240,64)
+    c.restoreState()
+c.drawImage(str(LOGO), 326, 458, 180, 180, mask="auto")
+c.setFillColor(PURPLE)
+c.setFont("XMB",10)
+c.drawString(M,720,"AGENCY PORTFOLIO     /     PAKISTAN")
+c.setFillColor(INK)
+c.setFont("XMB",63)
+c.drawString(M,336,"Xach Media")
+paragraph("Built for Growth.<br/><font color='#C29BFF'>Structured for Scale.</font>", M, 302, 500, TITLE)
+paragraph("Social media management, content planning and Reel production for businesses in Pakistan and abroad.", M, 192, 400, ParagraphStyle("lead",parent=BODY,fontSize=14,leading=20))
+c.setFont("XMB",10)
+c.drawString(M,92,"Abdul Hadi Khan   /   Founder & CEO")
+c.linkURL("https://www.xachmedia.com/",(0,0,W,H))
 c.showPage()
 
-# 2 — Services
 page(2, "Services & Expertise")
 y = heading("A clear scope.<br/><font color='#C29BFF'>Work built around your business.</font>", "Services & Expertise")
 services = [
@@ -126,40 +134,37 @@ paragraph("<b>No fixed platform list.</b> Channels, deliverables, timing, and in
 c.showPage()
 
 # 3 — Client collaborations
-page(3, "Client Collaborations")
-y = heading("Our current clients", "Social media planning and production", 670)
-def project(top, name, category, description, slug, logo=None):
-    c.setFillColor(CARD)
-    c.setStrokeColor(LINE)
-    c.roundRect(M, top - 220, W - 2*M, 220, 10, fill=1, stroke=1)
-    x = M + 24
-    c.setFillColor(PURPLE)
-    c.setFont("XMB", 9)
-    c.drawString(x, top - 35, category)
-    if logo:
-        c.drawImage(str(ROOT / "public" / logo), W-M-168, top-55, 144, 41, mask="auto")
-    else:
-        c.setFont("XMB", 19)
-        c.drawRightString(W-M-28, top-42, "CW")
-    c.setFillColor(INK)
-    c.setFont("XMB", 20)
-    c.drawString(x, top - 80, name)
-    paragraph(description, x, top-99, W-2*M-48, ParagraphStyle("project", parent=BODY, fontSize=12, leading=18))
-    c.setFont("XMB", 10)
-    c.setFillColor(PURPLE)
-    c.drawString(x, top-193, "View project on xachmedia.com  >")
-    c.linkURL("https://www.xachmedia.com/work/" + slug, (x,top-204,x+185,top-178), relative=0)
+def project(number, name, category, logo, width, height, brief, role, client, slug):
+    page(number, "Current clients")
+    heading(name, category, 665)
+    c.setFillColor(colors.HexColor("#090D10"))
+    c.roundRect(M,397,W-2*M,188,12,stroke=0,fill=1)
+    c.drawImage(str(ROOT/"public"/logo),(W-width)/2,491-height/2,width,height,mask="auto")
+    for index,(label,copy) in enumerate([("THE BRIEF",brief),("XACH MEDIA",role),("CLIENT TEAM",client)]):
+        y = 350-index*78
+        line(y+18)
+        c.setFont("XMB",9)
+        c.setFillColor(PURPLE)
+        c.drawString(M,y,label)
+        paragraph(copy,M+126,y+10,381,ParagraphStyle("detail",parent=BODY,fontSize=12,leading=17))
+    c.setFillColor(LAVENDER)
+    c.setFont("XMB",11)
+    c.drawString(M,94,"View this project on xachmedia.com  >")
+    c.linkURL("https://www.xachmedia.com/work/"+slug,(M,80,W-M,116))
+    c.showPage()
 
-project(y-12, "Clean Wheels PK", "01   /   AUTOMOTIVE CONTENT PLANNING",
-        "Each new car starts with a fresh brief. We put together a PDF of content ideas for that vehicle. Clean Wheels PK uses the plan to film and edit the videos in-house.",
+project(3,"Clean Wheels PK","Automotive content planning / Karachi","clean-wheels-pk.png",144,144,
+        "Clean Wheels PK buys, restores and resells cars. Every car comes in with a different story to tell.",
+        "For each new car, we research content ideas and put them into a PDF the workshop team can use when filming.",
+        "Clean Wheels PK records the restoration and edits the final video.",
         "clean-wheels-pk-content-planning")
-project(y-250, "Grid & Logic", "02   /   POSTS AND REELS",
-        "Grid &amp; Logic plans its own content. We turn the team’s ideas into finished social posts and Reels, so the client keeps creative direction in-house and hands production to us.",
-        "grid-and-logic-social-content", "grid-and-logic.png")
-c.showPage()
+project(4,"Grid &amp; Logic","Social content production","grid-and-logic.png",288,82,
+        "Grid &amp; Logic already has a content plan. The team needs a creative partner to bring its ideas to life.",
+        "We turn the topics the team supplies into finished social posts and Reels.",
+        "Grid &amp; Logic chooses what to cover and plans its own content in-house.",
+        "grid-and-logic-social-content")
 
-# 4 — Process and team
-page(4, "Process & Team")
+page(5, "Process & Team")
 y = heading("Research first.<br/><font color='#C29BFF'>Structured execution next.</font>", "How Work Moves")
 steps = [
     ("01 / DISCOVERY", "Understand the business, goals, audience, and responsibilities."),
@@ -175,12 +180,12 @@ info_card(M, step_top - 6, W - 2 * M, 91, "DEDICATED TEAM OPTION", "1–5 specia
 c.showPage()
 
 # 5 — Policies: payment and planning
-page(5, "Policies / Payment & Planning")
+page(6, "Policies / Payment & Planning")
 y = heading("Clear terms.<br/><font color='#C29BFF'>Shared expectations.</font>", "Policies / 01")
 policy_one = [
     ("Payment split: 40% / 60%", "A 40% advance is due before work or the contract starts. The remaining 60% is due on completion or per the signed contract."),
     ("Account ownership and access", "Client accounts are 100% owned by the client. Xach Media retains login access until the remaining 60% is cleared."),
-    ("Overdue payment", "Failure to honor agreed payment terms results in a strict permanent blacklist from future Xach Media work."),
+    ("Overdue payment", "Missed payments may pause delivery and prevent future bookings."),
     ("Initial cycle and contract length", "The initial cycle is 37 days: seven days of research and 30 days of execution. There is no fixed minimum contract length; the agreed length is written into the contract."),
     ("Seven-day research and pricing", "Research delivers a project file with the upcoming content plan. No editing or uploading takes place. Standalone research is priced by business size; it is included at no extra charge with a Reel or monthly package. The 40% advance still applies."),
     ("Client cooperation and footage", "Clients share their theme, goals, and key information. Raw-footage deadlines are set per business in the contract. Late footage may cause delays or missed posting slots for which Xach Media is not responsible."),
@@ -191,7 +196,7 @@ for index, (label, copy) in enumerate(policy_one):
 c.showPage()
 
 # 6 — Policies: delivery and protections
-page(6, "Policies / Delivery & Protection")
+page(7, "Policies / Delivery & Protection")
 y = heading("Careful delivery.<br/><font color='#C29BFF'>Clear boundaries.</font>", "Policies / 02")
 policy_two = [
     ("Approvals and revisions", "A mandatory 24-hour approval window applies to scheduled or bulk content. Each edit includes up to three minor revisions based on the research theme and sample."),
@@ -207,7 +212,7 @@ for index, (label, copy) in enumerate(policy_two):
 c.showPage()
 
 # 7 — Contact
-page(7, "Contact Xach Media")
+page(8, "Contact Xach Media")
 c.drawImage(str(LOGO), M, 513, width=106, height=106, preserveAspectRatio=True, mask="auto", anchor="c")
 y = heading("Start with a<br/><font color='#C29BFF'>clear conversation.</font>", "Contact Xach Media", 458)
 y = paragraph("Tell us about your business and what you would like to achieve. We’ll discuss a suitable scope, timeline, and next step.", M, y - 8, W - 2 * M, BODY, 24)
@@ -224,6 +229,3 @@ for label, value, url in contacts:
     y -= 38
 c.setFillColor(PURPLE); c.setFont("XMB", 8); c.drawString(M, y - 10, "REMOTE TEAM  |  REPLIES WITHIN 24 HOURS")
 c.save()
-shutil.copy2(OUT, PUB)
-print(f"Created {OUT}")
-print(f"Hosted copy {PUB}")

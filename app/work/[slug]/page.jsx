@@ -44,7 +44,7 @@ export default async function ClientProjectPage({ params }) {
     name: project.title,
     description: project.description,
     creator: { '@id': `${site}/#organization` },
-    about: { '@type': 'Organization', name: project.client, sameAs: project.clientUrl },
+    about: { '@type': 'Organization', name: project.client, logo: site + project.logo, sameAs: project.clientUrl },
     genre: project.category,
     isPartOf: { '@id': `${site}/work#collection` },
   };
@@ -58,18 +58,17 @@ export default async function ClientProjectPage({ params }) {
     <article className="editorial-content founder-editorial">
       <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/work">Client work</Link><span>/</span><span aria-current="page">{project.client}</span></nav>
       <span className="eyebrow">{project.category.toUpperCase()} · XACH MEDIA</span>
-      {project.logo && <img className="project-logo" src={project.logo} width="144" height="41" alt={project.client + " logo"} />}
+      {project.logo && <img className="project-logo" src={project.logo}  alt={project.client + " logo"} />}
         <h1>{project.title}</h1>
       <p className="editorial-deck">{project.summary}</p>
       <section className="editorial-copy">
         <span className="eyebrow">PROJECT CONTEXT</span>
-        <h2>A collaboration shaped around the client’s workflow.</h2>
+        <h2>The brief</h2>
         <p>{project.context}</p>
         <h2>Xach Media’s role</h2>
         <p>{project.role}</p>
-        <h2>What the work delivers</h2>
-        <p>{project.delivery}</p>
-        <h2>Where the scope sits</h2>
+        <p className="eyebrow">DELIVERABLE · {project.format}</p>
+        <h2>What the client handles</h2>
         <p>{project.boundary}</p>
       </section>
       <section className="editorial-panel"><span className="eyebrow">CLIENT PROFILE</span><h2>{project.client}</h2><p>View the client’s public profile for its current work and content.</p><a className="button button-outline" href={project.clientUrl} target="_blank" rel="noopener noreferrer">Visit {project.client} <span aria-hidden="true">↗</span></a></section>

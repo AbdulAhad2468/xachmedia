@@ -5,3 +5,5 @@ preview-*.jpg
 .env*
 !.env.example
 *.log
+
+/output/pdf/Xach-Media-Portfolio.pdf
