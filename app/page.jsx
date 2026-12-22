@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import LightOrbit from "./LightOrbit";
 import { clientProjects } from "../lib/client-projects.mjs";
-import ProjectScope from "./ProjectScope";
+
 import Image from "next/image";
 import { faqs } from "../lib/faqs.mjs";
 import { policies } from "../lib/policies.mjs";
@@ -76,12 +76,12 @@ export default function Home() {
   const [sendState, setSendState] = useState({ status: "idle", message: "" });
   const [copyState, setCopyState] = useState("");
   const [year, setYear] = useState(2026);
-  const sceneRef = useRef(null);
+
   const progressRef = useRef(null);
   const menuButtonRef = useRef(null);
   const briefPreviewRef = useRef(null);
   const siteRef = useRef(null);
-  const pointerFrameRef = useRef(0);
+
 
   const quickContactRef = useRef(null);
   const sendAttemptRef = useRef(0);
@@ -123,7 +123,7 @@ export default function Home() {
         const beforeContact = contactSection && contactSection.getBoundingClientRect().top > window.innerHeight + 80;
         quickContactRef.current?.classList.toggle("is-visible", Boolean(pastHero && beforeContact));
         const anchor = Math.min(window.innerHeight * 0.38, window.innerHeight - 100);
-        const navigationSections = ["home", "clients", "services", "dedicated-team", "pricing", "process", "policies", "faq", "contact"];
+        const navigationSections = ["home", "clients", "services", "pricing", "faq", "contact"];
         const visibleSections = navigationSections.map(id => ({ id, rect: document.getElementById(id)?.getBoundingClientRect() })).filter(section => section.rect);
         const activeId = visibleSections.find(({ rect }) => rect.top <= anchor && rect.bottom > anchor)?.id
           ?? visibleSections.reduce((closest, section) => {
@@ -136,7 +136,7 @@ export default function Home() {
     };
     window.addEventListener("scroll", updateProgress, { passive: true });
     updateProgress();
-    return () => { observer.disconnect(); motionObserver.disconnect(); preference.removeEventListener("change", syncPreference); navigationQuery.removeEventListener("change", syncScreen); document.removeEventListener("visibilitychange", syncVisibility); window.removeEventListener("scroll", updateProgress); window.cancelAnimationFrame(pending); window.cancelAnimationFrame(pointerFrameRef.current); };
+    return () => { observer.disconnect(); motionObserver.disconnect(); preference.removeEventListener("change", syncPreference); navigationQuery.removeEventListener("change", syncScreen); document.removeEventListener("visibilitychange", syncVisibility); window.removeEventListener("scroll", updateProgress); window.cancelAnimationFrame(pending);  };
   }, []);
 
   useEffect(() => {
@@ -180,15 +180,6 @@ export default function Home() {
     setSendState({ status: "idle", message: "" });
   };
   const chooseService = name => { setSelectedServices(current => current.includes(name) ? current : [...current, name]); clearPreparedBrief(); };
-  const moveScene = event => {
-    if (motionPaused || event.pointerType === "touch") return;
-    const box = event.currentTarget.getBoundingClientRect();
-    const rx = ((event.clientY - box.top) / box.height - .5) * -6;
-    const ry = ((event.clientX - box.left) / box.width - .5) * 9;
-    window.cancelAnimationFrame(pointerFrameRef.current);
-    pointerFrameRef.current = window.requestAnimationFrame(() => { sceneRef.current?.style.setProperty("--rx", `${rx}deg`); sceneRef.current?.style.setProperty("--ry", `${ry}deg`); });
-  };
-  const resetScene = () => { window.cancelAnimationFrame(pointerFrameRef.current); sceneRef.current?.style.setProperty("--rx", "0deg"); sceneRef.current?.style.setProperty("--ry", "0deg"); };
   const prepareBrief = event => {
     event.preventDefault();
     if (sendState.status === "sending") return;
@@ -251,7 +242,7 @@ export default function Home() {
       <a className="wordmark" href="#home" aria-label="Xach Media home"><span className="logo-crop"><Image src="/xach-purple-logo.png" alt="" width="52" height="52" /></span><span>Xach<span className="wordmark-media">media</span></span></a>
       <button className="menu-toggle" ref={menuButtonRef} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
       <nav ref={navRef} className={`main-nav${menuOpen ? " is-open" : ""}`} id="main-navigation" aria-label="Main navigation" inert={compactNavigation && !menuOpen ? true : undefined}>
-        {[['clients', 'Clients', '#clients'], ['services', 'Services', '#services'], ['dedicated-team', 'Dedicated Team', '#dedicated-team'], ['pricing', 'Pricing', '#pricing'], ['process', 'Process', '#process'], ['policies', 'Policies', '#policies'], ['faq', 'FAQ', '#faq'], ['contact', 'Contact', '#contact']].map(([id, name, href]) => <a href={href} key={id} aria-current={activeNavSection === id ? "location" : undefined} onClick={() => setMenuOpen(false)}>{name}</a>)}
+        {[['clients', 'Clients', '#clients'], ['services', 'Services', '#services'], ['pricing', 'Pricing & Process', '#pricing'], ['faq', 'FAQ', '#faq'], ['contact', 'Contact', '#contact']].map(([id, name, href]) => <a href={href} key={id} aria-current={activeNavSection === id ? "location" : undefined} onClick={() => setMenuOpen(false)}>{name}</a>)}
         <span className="nav-active-indicator" aria-hidden="true" />
         <a className="button button-small" href="#contact" aria-current={activeNavSection === "contact" ? "location" : undefined} onClick={() => setMenuOpen(false)}>Start a Project</a>
       </nav>
@@ -263,14 +254,12 @@ export default function Home() {
       <section className="hero" id="home" data-motion-region><div className="container">
         <div className="hero-topline"><span className="eyebrow">SOCIAL MEDIA &amp; DIGITAL MARKETING AGENCY IN PAKISTAN</span><span className="hero-top-note">Research first. Clear scope. Structured delivery.</span></div>
         <div className="hero-grid">
-          <div className="hero-copy"><h1 className="brand-slogan">Xach Media <span>Built for Growth.<br />Structured for Scale.</span></h1><p>Xach Media plans content, creates posts and Reels, and manages publishing for businesses in Karachi, Lahore and across Pakistan. Our remote team can take on one part of the work or manage the whole month.</p><div className="hero-actions"><a className="button" href="#contact">Start a Project</a><a className="button button-outline hero-portfolio-link" href="#clients">View client work <span aria-hidden="true">↓</span></a></div><div className="hero-signature"><span className="signature-line" /><span>XACH MEDIA · X-A-C-H<br /><strong>RESEARCH-LED EXECUTION</strong></span></div></div>
-          <div className="hero-scene" onPointerMove={moveScene} onPointerLeave={resetScene} aria-label="Xach Media brand in motion">
+          <div className="hero-copy"><h1 className="brand-slogan">Xach Media <span>Built for Growth.<br />Structured for Scale.</span></h1><p>Xach Media plans, creates and publishes social content for businesses across Pakistan.</p><div className="hero-actions"><a className="button" href="#contact">Start a Project</a><a className="button button-outline hero-portfolio-link" href="#clients">View client work <span aria-hidden="true">↓</span></a></div><div className="hero-signature"><span className="signature-line" /><span>XACH MEDIA · X-A-C-H<br /><strong>RESEARCH-LED EXECUTION</strong></span></div></div>
+          <div className="hero-scene" aria-label="Xach Media brand in motion">
             <div className="scene-grid" aria-hidden="true" /><div className="scene-glow" aria-hidden="true" />
             <LightOrbit paused={motionPaused} />
-            <div className="scene-object" ref={sceneRef}><div className="orbital-ring ring-one" /><div className="orbital-ring ring-two" /><div className="brand-disc"><div className="disc-edge" /><Image src="/xach-purple-logo.png" alt="Xach Media purple metallic emblem" width="400" height="400" priority /><div className="disc-sheen" /></div><div className="scene-satellite satellite-one"><Star /></div><div className="scene-satellite satellite-two" /></div>
-            <div className="scene-note scene-note-top"><span className="tiny-icon"><Icon name="social" size={19} /></span><div>Ideas with direction.<small>CONTENT THAT FEELS LIKE YOU</small></div></div>
-            <div className="scene-note scene-note-bottom"><span className="waveform" aria-hidden="true">{Array.from({length: 12}, (_, i) => <i key={i} />)}</span><div>Your story. In motion.<small>REELS & CREATIVE</small></div></div>
-            <div className="scene-caption"><span>THE XACH PERSPECTIVE</span><button className="motion-control" aria-pressed={motionPaused} disabled={systemReducedMotion} onClick={() => setMotionPaused(!motionPaused)}><Icon name={motionPaused ? "play" : "pause"} size={14} />{systemReducedMotion ? "Reduced motion" : motionPaused ? "Resume motion" : "Pause motion"}</button></div>
+            <LogoOrb />
+            <div className="scene-caption"><span>DRAG TO ROTATE</span><button className="motion-control" aria-pressed={motionPaused} disabled={systemReducedMotion} onClick={() => setMotionPaused(!motionPaused)}><Icon name={motionPaused ? "play" : "pause"} size={14} />{systemReducedMotion ? "Reduced motion" : motionPaused ? "Resume motion" : "Pause motion"}</button></div>
           </div>
         </div>
         <div className="hero-bottom"><span>A clear voice. A consistent presence. A brand people recognize.</span><a href="#services">Discover what we do</a></div>
@@ -290,7 +279,7 @@ export default function Home() {
                 </div>
                 <span className="eyebrow">0{index+1} / {project.category}</span>
                 <h3>{project.client}</h3>
-                <ProjectScope project={project} />
+                <p>{project.summary}</p>
                 <div className="client-deliverable">
                   <strong>{project.format}</strong>
                   <a className="client-profile-link" href={'/work/'+project.slug}>Project page ↗</a>
@@ -303,8 +292,8 @@ export default function Home() {
       </section>
 
       <section className="services-section section" id="services"><div className="container">
-        <div className="section-heading" data-reveal><div><span className="eyebrow">DIGITAL MARKETING SERVICES</span><h2>What does your<br /><span>team need?</span></h2></div><p>We tailor platforms and services to your business. A broader platform list or wider scope takes more work and increases pricing.</p></div>
-        <div className="service-card-grid" data-reveal>{services.map((service,index)=><article className="service-card" key={service.name}><div className="service-card-meta"><span className="eyebrow">{String(index+1).padStart(2,"0")} / {service.short}</span><Icon name={service.icon} size={25} /></div><h3><a href={`/services/${service.slug}`}>{service.name} ↗</a></h3><p>{service.description}</p><ul>{service.deliverables.slice(0,3).map(item=><li key={item}>{item}</li>)}</ul><a className="text-link" href="#contact" onClick={()=>chooseService(service.name)}>Discuss {service.short.toLowerCase()} <span aria-hidden="true">↗</span></a></article>)}</div><p className="scope-note">No fixed platform list. We agree on channels, scope, deliverables, and pricing before the contract is signed.</p>
+        <div className="section-heading" data-reveal><div><span className="eyebrow">DIGITAL MARKETING SERVICES</span><h2>What does your<br /><span>team need?</span></h2></div></div>
+        <div className="service-card-grid" data-reveal>{services.map((service,index)=><article className="service-card" key={service.name}><div className="service-card-meta"><span className="eyebrow">{String(index+1).padStart(2,"0")} / {service.short}</span><Icon name={service.icon} size={25} /></div><h3><a href={`/services/${service.slug}`}>{service.name} ↗</a></h3><details className="service-info"><summary>What’s included</summary><p>{service.description}</p><ul>{service.deliverables.slice(0,3).map(item=><li key={item}>{item}</li>)}</ul></details><a className="text-link" href="#contact" onClick={()=>chooseService(service.name)}>Discuss {service.short.toLowerCase()} <span aria-hidden="true">↗</span></a></article>)}</div>
       </div></section>
 
 
@@ -313,26 +302,32 @@ export default function Home() {
 
 
 
-      <section className="dedicated-team-section section" id="dedicated-team"><div className="container"><article className="dedicated-team-card" data-reveal><div className="dedicated-team-heading"><span className="eyebrow">A TEAM SIZED TO YOUR SCOPE</span><span className="dedicated-team-range">1–5 SPECIALISTS</span></div><h2>Dedicated Team, Tailored to Your Scope</h2><p>Depending on your project goals and investment, we assign a dedicated team of 1–5 specialists to focus personally on your business. Greater scope and investment unlock deeper strategy, faster execution, and more hands-on creative output—including an option for exclusive, on-site focus at your location.</p><a className="button" href="#contact">Discuss a Dedicated Team</a></article></div></section>
-
-
-
-      <section className="pricing-section section" id="pricing" aria-labelledby="pricing-title"><div className="container"><div className="section-heading" data-reveal><div><span className="eyebrow">HOW PROJECT PRICING IS SET</span><h2 id="pricing-title">Pricing shaped<br /><span>around the work.</span></h2></div><p>Every quote reflects the agreed project scope and these three factors.</p></div><div className="pricing-factor-grid"><article className="pricing-factor-card"><span className="policy-number">01 / DURATION</span><h3>Contract duration</h3><p>The agreed contract length shapes the total scope, schedule, and investment.</p></article><article className="pricing-factor-card"><span className="policy-number">02 / EDITING</span><h3>Editing complexity</h3><p>Footage, edit style, creative requirements, and revision needs affect the production effort.</p></article><article className="pricing-factor-card"><span className="policy-number">03 / MARKET</span><h3>Competition in your market</h3><p>A more crowded category can call for deeper research and more distinct creative direction.</p></article></div><p className="pricing-scope-note">We confirm the scope and price before you sign. <a className="text-link" href="/insights/social-media-management-pakistan-scope-guide">Compare social media management proposals</a></p></div></section>
-
-      <section className="process-section section" id="process"><div className="container process-layout"><div className="process-intro" data-reveal><span className="eyebrow">FROM FIRST HELLO TO WHAT’S NEXT</span><h2>Your first<br /><span>37 days.</span></h2><p>For monthly projects, we spend seven days planning and 30 days creating and delivering your content.</p><a className="text-link" href="#contact">Tell us what you have in mind</a></div><div className="process-steps">{[
+      <section className="section project-terms" id="pricing">
+        <div className="container">
+          <h2>Pricing &amp; process</h2>
+          <p>We quote based on contract length, editing complexity and competition in your market. You approve the price before signing.</p>
+          <a className="text-link" href="/insights/social-media-management-pakistan-scope-guide">Compare proposals ↗</a>
+          <details id="process">
+            <summary>First 37 days · 7 days of planning + 30 days of production</summary>
+            {[
           { title: "Discovery.", text: "We learn your business, goals, audience, and priorities, then agree on scope and responsibilities.", label: "01 / DISCOVERY" },
           { title: "7-Day Research & Project File.", text: "We study your business and current industry trends, then deliver a project file with the upcoming content plan. No editing or uploading takes place during research.", label: "02 / RESEARCH" },
           { title: "30-Day Execution & Bulk Delivery.", text: "We create and edit the agreed content, then deliver it in the agreed schedule and format for your review and publishing plan.", label: "03 / EXECUTION" },
           { title: "Review & Next Cycle.", text: "We review approvals and revisions, discuss what comes next, and set the next cycle around your goals and agreement.", label: "04 / REVIEW" },
-        ].map(step => <article className="process-step" key={step.label} data-reveal><div className="process-marker"><span /></div><div><span className="eyebrow">{step.label}</span><h3>{step.title}</h3><p>{step.text}</p></div></article>)}</div><p className="process-confidentiality">Client work and shared business information are kept private under a mutual NDA that remains active after the contract ends.</p></div></section>
+        ].map(step => <p key={step.title}><strong>{step.title}</strong> {step.text}</p>)}
+          </details>
+          <details id="dedicated-team">
+            <summary>Dedicated team · 1–5 specialists</summary>
+            <article className="dedicated-team-card"><div className="dedicated-team-heading"><span className="eyebrow">A TEAM SIZED TO YOUR SCOPE</span><span className="dedicated-team-range">1–5 SPECIALISTS</span></div><h2>Dedicated Team, Tailored to Your Scope</h2><p>Depending on your project goals and investment, we assign a dedicated team of 1–5 specialists to focus personally on your business. Greater scope and investment unlock deeper strategy, faster execution, and more hands-on creative output—including an option for exclusive, on-site focus at your location.</p><a className="button" href="#contact">Discuss a Dedicated Team</a></article>
+          </details>
+          <details id="policies">
+            <summary>Payment, delivery &amp; policies</summary>
+            <div className="policy-grid">{policies.map(([title, text], index) => <article className="policy-card" key={title}><span className="policy-number">{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+          </details>
+        </div>
+      </section>
 
-
-
-
-
-      <section className="policies-section section" id="policies"><div className="container"><div className="section-heading" data-reveal><div><span className="eyebrow">CLEAR TERMS. SHARED EXPECTATIONS.</span><h2>How we work<br /><span>together.</span></h2></div><p>Your contract records the scope, schedule, payment terms, and any business-specific details that apply to your project.</p></div><div className="policy-grid">{policies.map(([title, text], index) => <article className="policy-card" key={title}><span className="policy-number">{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
-
-      <section className="faq-section section" id="faq"><div className="container faq-layout"><div data-reveal><a className="eyebrow" href="#faq">XACH MEDIA FAQ</a><h2>Good questions.<br /><span>Straight answers.</span></h2><p>Still have something on your mind?<br /><a href="mailto:xachmedia@gmail.com" className="text-link">Ask us directly</a></p></div><div className="faq-list">{faqs.map(([question, answer]) => <FaqItem key={question} question={question} answer={answer} />)}</div></div></section>
+      <section className="faq-section section" id="faq"><div className="container faq-layout"><div data-reveal><a className="eyebrow" href="#faq">XACH MEDIA FAQ</a><h2>Good questions.<br /><span>Straight answers.</span></h2><p>Still have something on your mind?<br /><a href="mailto:xachmedia@gmail.com" className="text-link">Ask us directly</a></p></div><div className="faq-list">{faqs.slice(0, 3).map(([question, answer]) => <FaqItem key={question} question={question} answer={answer} />)}<details className="more-faq"><summary>More questions</summary>{faqs.slice(3).map(([question, answer]) => <FaqItem key={question} question={question} answer={answer} />)}</details></div></div></section>
 
       <section className="contact-section section" id="contact"><div className="container"><div className="contact-head" data-reveal><span className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h2>What are you<br /><span>working on?</span><Star /></h2></div><div className="contact-layout"><div className="contact-intro"><h3>Start with a conversation.</h3><p>Tell us a little about your business and what you have in mind. We’ll use that as the starting point for a plan.</p><p className="response-promise">Remote team · Replies within 24 hours.</p><a className="contact-direct" href="mailto:xachmedia@gmail.com"><Icon name="mail" /><span><small>DROP US A LINE</small>xachmedia@gmail.com</span></a><a className="contact-direct" href="tel:+923453186700"><Icon name="phone" /><span><small>CALL OR WHATSAPP</small>+92 3453186700</span></a><a className="contact-whatsapp" href="https://wa.me/923453186700" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={20} />WhatsApp: +92 3453186700</a><div className="brief-note"><span>THE FIRST STEP</span><p>A few details. One useful conversation.<br />A clearer idea of what’s next.</p></div></div>
           <div className="brief-card"><form onInput={event => event.target.setCustomValidity?.("")} onSubmit={prepareBrief} onChange={() => { if (brief) clearPreparedBrief(); }}><fieldset className="brief-fields" disabled={sendState.status === "sending"}><label className="contact-honeypot" aria-hidden="true">Leave this field empty<input name="company_url" type="text" autoComplete="off" tabIndex={-1} /></label><div className="form-title"><h3>Your project brief</h3><span>LET’S GET TO KNOW YOU</span></div><div className="form-fields"><label>Your name<input name="name" autoComplete="name" enterKeyHint="next" placeholder="What should we call you?" required maxLength={100} /></label><label>Business / brand<input name="business" autoComplete="organization" enterKeyHint="next" placeholder="Your business name" required maxLength={150} /></label><label className="full-field">Email address<input name="email" type="email" autoComplete="email" enterKeyHint="next" placeholder="you@yourbusiness.com" required maxLength={200} /></label></div><fieldset className="service-choices"><legend>What would you like help with?</legend><p className="service-choice-help">Choose any that apply. Unsure? You can leave this blank.</p><div>{services.map(service => <label className={selectedServices.includes(service.name) ? "is-checked" : ""} key={service.name}><input type="checkbox" name="services" value={service.name} checked={selectedServices.includes(service.name)} onChange={event => { setSelectedServices(current => event.target.checked ? [...current, service.name] : current.filter(value => value !== service.name)); clearPreparedBrief(); }} /><span><Icon name={selectedServices.includes(service.name) ? "check" : "plus"} size={14} />{service.short}</span></label>)}</div></fieldset><label className="form-label">Your page or website <span>(optional)</span><input name="page" type="text" inputMode="url" enterKeyHint="next" autoCapitalize="none" spellCheck={false} placeholder="instagram.com/yourbrand" maxLength={300} /></label><label className="form-label">What would you like to achieve?<textarea name="goal" rows={3} placeholder="A little about your business, your goals, or the idea you can’t stop thinking about…" required maxLength={3000} /></label><button type="submit" className="button brief-submit">Prepare my project brief</button><p className="form-help">Review your brief, then send it directly to Xach Media or share it on WhatsApp.</p></fieldset></form>
@@ -343,4 +338,20 @@ export default function Home() {
     <nav className="mobile-contact-bar" ref={quickContactRef} aria-label="Quick contact"><a className="button" href="#contact">Start a Project</a><a className="mobile-whatsapp" href="https://wa.me/923453186700" target="_blank" rel="noopener noreferrer"><Icon name="chat" size={19} />WhatsApp</a></nav>
     <footer className="site-footer" data-motion-region><div className="footer-atmosphere" aria-hidden="true"><div className="footer-orbit orbit-primary" /><div className="footer-orbit orbit-secondary" /><div className="footer-light" /></div><div className="container"><div className="footer-invitation" data-reveal><div><span className="eyebrow">GOOD IDEAS DESERVE GOOD COMPANY.</span><a href="mailto:xachmedia@gmail.com" className="footer-email">Say hello.<Icon name="mail" size={38} /></a></div><a href="#contact" className="footer-seal" aria-label="Start your project with Xach Media"><Star /><span>YOUR NEXT<br />CHAPTER</span></a></div><div className="footer-top"><a className="wordmark" href="#home" aria-label="Xach Media home"><span className="logo-crop"><Image src="/xach-purple-logo.png" alt="" width="52" height="52" loading="lazy" /></span><span>Xach<span className="wordmark-media">media</span></span></a><p className="footer-brand-slogan">Built for Growth.<br />Structured for Scale.</p><div><a href="#services">Services</a><a href="#dedicated-team">Dedicated Team</a><a href="#process">Process</a><a href="#policies">Policies</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div></div><div className="footer-bottom"><span>© {year} Xach Media. All rights reserved.</span><span>Xach Media, led by CEO Abdul Hadi Khan.</span><a href="/insights">Marketing guides</a><a href="/about/abdul-hadi-khan">Founder</a><a href="#home">Back to the beginning</a></div><div className="footer-contact-links"><a href="tel:+923453186700"><Icon name="phone" size={20} />Call: +92 3453186700</a><a href="https://wa.me/923453186700" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +92 3453186700"><Icon name="whatsapp" size={20} />WhatsApp: +92 3453186700</a><a href="mailto:xachmedia@gmail.com"><Icon name="mail" size={20} />xachmedia@gmail.com</a></div><div className="footer-portfolio-actions"><a className="button" href="#clients">View client work ↑</a></div><div className="footer-giant" aria-hidden="true"><span className="footer-line-one">LET’S MAKE<Star /></span><span className="footer-line-two">AN IMPRESSION.</span></div></div><div className="footer-ticker" aria-hidden="true"><div>{[0,1].map(i => <span key={i}>BUILT FOR GROWTH. <b>STRUCTURED FOR SCALE.</b> <Star /> XACH MEDIA <Star /></span>)}</div></div></footer>
   </div>;
+}
+
+function LogoOrb() {
+  const [angle, setAngle] = useState(0);
+  return (
+    <div className="scene-object logo-orb" style={{ "--turn": angle + "deg", "--shine": (31 + angle * .27) + "%" }}>
+      <div className="orb-core">
+        <Image src="/xach-purple-logo.png" alt="Xach Media" width={400} height={400} priority draggable={false} />
+      </div>
+      <input type="range" min="-65" max="65" step="5" value={angle}
+        aria-label="Rotate the Xach Media logo" aria-valuetext={angle + " degrees"}
+        onChange={event => setAngle(event.target.valueAsNumber)}
+        onDoubleClick={() => setAngle(0)}
+        onKeyDown={event => { if (event.key === "Enter") setAngle(0); }} />
+    </div>
+  );
 }
