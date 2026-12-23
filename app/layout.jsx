@@ -46,7 +46,7 @@ const brandSchema = {
       "logo": "https://www.xachmedia.com/xach-purple-logo.png",
       "description": "Xach Media provides social media management, business digitalization, SEO, paid ads, 7-day research and content planning, and Reel production for businesses in Pakistan and remote clients.",
       "slogan": "Built for Growth. Structured for Scale.",
-      "email": "xachmedia@gmail.com",
+      "email": "info@xachmedia.com",
       "telephone": "+92 3453186700",
       "areaServed": [{ "@type": "Country", "name": "Pakistan" }, { "@type": "City", "name": "Karachi" }, { "@type": "City", "name": "Lahore" }, "Remote"],
       "founder": { "@id": "https://www.xachmedia.com/#abdul-hadi-khan" },
