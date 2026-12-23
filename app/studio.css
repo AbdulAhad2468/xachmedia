@@ -16,7 +16,6 @@
 .client-work-card .eyebrow{margin:0 0 14px;text-transform:uppercase}
 .client-work-card .client-deliverable a{margin:0}
 .project-stage{display:grid;place-items:center;isolation:isolate;position:relative;overflow:hidden;margin-bottom:28px;border-radius:12px;min-height:210px;background:radial-gradient(ellipse at center,#52341488,transparent 72%),#08090d;--glint:#ffc85f}
-.project-stage:has([src="/grid-and-logic.png"]){background:radial-gradient(ellipse at center,#0a475188,transparent 70%),#090d10;--glint:#49f7fa}
 .project-stage:before,.project-stage:after{content:"";position:absolute;width:85%;aspect-ratio:1;border-radius:50%;border:1px solid var(--glint);opacity:.34;transform:rotate(-21deg) scaleY(.27);box-shadow:0 0 20px var(--glint);z-index:-1}
 .project-stage:after{transform:rotate(21deg) scaleY(.27);opacity:.15}
 .project-logo{object-fit:contain;transition:transform .55s}

@@ -10,7 +10,6 @@ export default function sitemap() {
     '/insights/seven-day-content-research-process',
     '/work',
     '/work/clean-wheels-pk-content-planning',
-    '/work/grid-and-logic-social-content',
     '/services/business-digitalization',
     '/services/research-content-planning',
     '/services/reel-production-editing',
