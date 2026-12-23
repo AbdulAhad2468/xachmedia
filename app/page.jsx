@@ -344,9 +344,13 @@ function LogoOrb() {
   const [angle, setAngle] = useState(0);
   return (
     <div className="scene-object logo-orb" style={{ "--turn": angle + "deg", "--shine": (31 + angle * .27) + "%" }}>
+      <div className="orb-volume" aria-hidden="true" />
+      <div className="orb-contours" aria-hidden="true" />
       <div className="orb-core">
         <Image src="/xach-purple-logo.png" alt="Xach Media" width={400} height={400} priority draggable={false} />
       </div>
+      <div className="orb-specular" aria-hidden="true" />
+      <div className="orb-rim" aria-hidden="true" />
       <input type="range" min="-65" max="65" step="5" value={angle}
         aria-label="Rotate the Xach Media logo" aria-valuetext={angle + " degrees"}
         onChange={event => setAngle(event.target.valueAsNumber)}

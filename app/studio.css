@@ -81,22 +81,47 @@
   border-radius: 50%;
   overflow: hidden;
   isolation: isolate;
-  background: radial-gradient(circle at 41% 35%, #331557, #09051b 48%, #180a36 68%, #8340cb 85%);
-  box-shadow: inset 0 0 4px 2px #e4ceff, inset 0 -10px 32px #963fff, 0 0 55px #982cff66;
+  background:
+    radial-gradient(ellipse 38% 26% at 28% 21%, rgba(246,222,255,.42), transparent 68%),
+    radial-gradient(ellipse 72% 90% at 96% 78%, rgba(2,1,7,.82), transparent 64%),
+    radial-gradient(circle at 45% 39%, #6d249e 0, #351061 35%, #120821 68%, #050309 100%);
+  border: 1px solid rgba(224,194,255,.72);
+  box-shadow:
+    inset 13px 15px 26px rgba(255,244,255,.17),
+    inset -25px -28px 38px rgba(0,0,0,.82),
+    inset -2px 0 6px rgba(224,194,255,.72),
+    0 16px 0 -9px rgba(71,31,98,.82),
+    0 31px 48px rgba(0,0,0,.55),
+    0 0 68px rgba(152,44,255,.23);
 }
+.orb-volume,.orb-contours,.orb-core,.orb-specular,.orb-rim{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.orb-volume{z-index:0;background:
+  radial-gradient(ellipse 23% 15% at 25% 17%, rgba(255,255,255,.22), transparent 72%),
+  radial-gradient(ellipse 66% 100% at 105% 54%, rgba(0,0,0,.63), transparent 62%),
+  radial-gradient(ellipse 88% 44% at 50% 108%, rgba(190,91,255,.24), transparent 68%)}
+.orb-contours{z-index:1;inset:5%;opacity:.2;mix-blend-mode:screen;background:
+  repeating-radial-gradient(ellipse at 38% 49%, transparent 0 25px, rgba(237,207,255,.095) 26px 27px, transparent 28px 45px),
+  linear-gradient(118deg, transparent 0 42%, rgba(243,216,255,.12) 47%, transparent 52%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 0 57%,transparent 79%)}
 .logo-orb input {
-  position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%;
+  position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%;
   opacity: 0; cursor: grab; margin: 0; touch-action: pan-y pinch-zoom;
 }
 .logo-orb input:active { cursor: grabbing; }
 .logo-orb:focus-within { outline: 2px solid #dabfff; outline-offset: 6px; }
-.orb-core { position: absolute; inset: 12%; mix-blend-mode: screen; pointer-events: none; }
+.orb-core { z-index:2; inset: 10%; mix-blend-mode: screen; }
 .orb-core img {
   width: 100%; height: 100%;
   transform: perspective(580px) rotateY(var(--turn)) translateZ(32px);
+  filter: saturate(1.18) contrast(1.14) brightness(1.05) drop-shadow(0 12px 14px rgba(0,0,0,.42)) drop-shadow(0 0 15px rgba(190,75,255,.32));
 }
+.orb-specular{z-index:3;opacity:.78;mix-blend-mode:screen;background:
+  radial-gradient(ellipse 21% 12% at 27% 16%, rgba(255,255,255,.9), rgba(255,255,255,.24) 28%, transparent 72%),
+  linear-gradient(120deg, rgba(255,255,255,.13), transparent 31% 65%, rgba(0,0,0,.26));
+  animation:orbSpecular 9s ease-in-out infinite alternate}
+.orb-rim{z-index:4;inset:1.5%;border:1px solid rgba(255,240,255,.62);box-shadow:inset 0 0 0 5px rgba(205,138,255,.08),inset 0 0 22px rgba(225,175,255,.28),inset -18px -24px 28px rgba(0,0,0,.3)}
 .logo-orb::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
+  content: ""; z-index:5; position: absolute; inset: 0; pointer-events: none;
   background:
     radial-gradient(ellipse 19% 8% at var(--shine) 13%, #fffd, #ebddff33 55%, transparent),
     radial-gradient(circle at var(--shine) 24%, #d9c1ff55, transparent 35%),
@@ -110,4 +135,11 @@
 @keyframes orbFloat {
   from { transform: perspective(600px) rotateY(-9deg) rotateX(5deg); }
   to { transform: perspective(600px) rotateY(9deg) rotateX(-5deg); }
+}
+@keyframes orbSpecular {
+  from { transform:translate3d(-1.5%,-1%,0) rotate(-2deg); opacity:.55; }
+  to { transform:translate3d(1.5%,1%,0) rotate(2deg); opacity:.82; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb-specular { animation:none; }
 }
